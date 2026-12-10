@@ -2,6 +2,7 @@
 
 - 출처: 트랙 보고서 `reports/T-S1.md`, `T-C1.md`~`T-C5.md`(기준 커밋 00583c3). 교차 검증 `reports/V1-astra.md`(FAIL: 정정 필요), `reports/V2-opus.md`(PARTIAL). 두 검증의 지적은 main이 원문으로 다시 확인했다.
 - F 번호 대응: 보고서의 `F-T-C1-xx`·`F-T-C3-xx`는 이 문서에서 `F-C1-xx`·`F-C3-xx`로 줄여 쓴다.
+- 담당자 배분: [assignments.md](assignments.md)
 - 영향: **차단** = 개발 재개 차단, **필수** = 제출 필수, **후** = 제출 후. 판정: 확정 / 기각 / 보류.
 
 ## 0. 12/11 오전 결정 순서 (두 검증자 공통 제안)

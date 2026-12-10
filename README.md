@@ -12,6 +12,9 @@
 |---|---|
 | [`audit/정합성_전수조사_작업명세.md`](audit/정합성_전수조사_작업명세.md) | 조사 방법, 판정 기준, 차단 건, 일정 |
 | [`audit/decisions.md`](audit/decisions.md) | 결정표(결정된 것만 기준이 됩니다) |
+| [`audit/findings.md`](audit/findings.md) | 통합 목록: 쟁점 G1~G17과 결정 순서 |
+| [`audit/assignments.md`](audit/assignments.md) | 쟁점별 담당자와 답할 것 |
+| `audit/reports/` | 트랙 보고서 6개와 교차 검증 2개 |
 | [`audit/prep-notes.md`](audit/prep-notes.md) | 사전 작업 결과와 먼저 보이는 차이 |
 | `audit/id-index.csv`, [`audit/id-index-summary.md`](audit/id-index-summary.md) | 명세↔코드 키 색인(API 경로, 코드 문자열, DB 테이블) |
 | `audit/prs/`, `audit/prs.tsv` | PR 141건 본문·파일 목록 |
