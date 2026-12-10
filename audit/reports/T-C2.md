@@ -1,0 +1,95 @@
+> 워커: codex gpt-6.2-sol medium (crew `audit-tc2-sol`, PARTIAL). main 표본 검증: main.py 279·423, contracts.py 58–62, engine.py 203–208, openapi.json 누락 경로 4개, recognition 계약 위치 확인 — 모두 일치. 그 밖의 근거는 V 단계에서 교차 검증.
+
+# T-C2 Backend API·세션 및 Backend↔Agent 경계 조사
+
+## Purpose
+
+- **범위**: Backend FastAPI 라우터·Pydantic 모델·세션 저장·Celery·Compose 기본값·Agent 호출부. Flutter는 직접 소비하는 필드와 B4의 연결만 확인했다.
+- **기준 커밋**: `00583c3` (작업 명세 146–147, prep-notes 6의 로컬 스냅숏 표기). Git으로 커밋 무결성 재확인은 미검증.
+- **읽은 파일**: 아래 Verification에 실제 경로를 모두 열거한다. 모든 경로는 `repos/one-shot-one-cook-audit/` 기준이다.
+
+## Status
+
+D3 v1.1 5절의 29개 API와 main 라우터의 /v1 31개를 경로 파라미터 이름만 정규화해 대조했다. **공통 19개, D3에만 10개, 라우터에만 12개**다. 사전 색인의 공통 25개 중 6개는 D3 5절에 없다(F-C2-12, 13, 15, 17). `GET /health`, `GET /ready`는 제품 API 비교에서 비적용이다(main 235–251). 체크인된 OpenAPI는 두 운영 경로를 포함해 26개이며 라우터의 7개가 빠져 있다.
+
+| 상태 | 대상 |
+|---|---|
+| 일치(확인한 계약 부분) | `GET /v1/jobs/{job_id}`의 소유자 조회와 5개 상태(계약 117·195, main 267–270, S 471–484), `GET /v1/sessions/{session_id}`의 소유자 조회·Session 반환(계약 118, main 273–276), `GET /v1/me`(계약 123, main 428–450), `POST /v1/me/consents`의 201·핵심 필드(계약 124, main 453–458), `GET /v1/appliance-models`의 category와 items(계약 126, main 476–478), `GET /v1/user-appliances`의 items(계약 128, main 481–483), `GET /v1/recipes`의 q와 items/suggestions 구조(계약 130, main 554–556·menu.py 13–19), `POST /v1/sessions/{session_id}/save`의 201/200·중복 저장 방지(계약 133·154, main 369–381·SS 275–281), `GET /v1/sessions`의 saved 필터·페이지 외피(계약 134, main 384–405), `POST /v1/sessions/{session_id}/cancel`의 상태·안내(계약 135·155, SS 260–272), `POST /v1/menu-recognitions`의 JSON/멀티파트·202·null 버전(계약 136·159, main 576–615·menu.py 87–100), `POST /v1/recipe-recommendations`의 재료 입력·매칭 응답(계약 137, main 564–573·S 152–166). |
+| 불일치(공통 경로) | `POST /v1/sessions`, `POST /v1/sessions/{session_id}/start`, `POST /v1/sessions/{session_id}/events`, `POST /v1/sessions/{session_id}/photos`, `POST /v1/sessions/{session_id}/finish`, `POST /v1/sessions/{session_id}/replan`, `POST /v1/user-appliances`. 경로가 같은 조회의 일부 응답도 F-C2-20·28 참조. |
+| 불일치(한쪽 경로) | D3 10개와 코드 12개 모두 아래 표에 포함. |
+| 불일치(Backend↔Agent) | 상세 계획, Cooking 상태 제안 적용, 참조/fixture 사진, 공통 메뉴 판정의 앱 연결 범위, D3의 공용 일정·가전 계약. |
+| 일치(Backend↔Agent 방향) | Agent가 제안하고 Backend가 버전 비교와 저장을 맡는다(AGENT 9, E 16–32, AC 78–108, SS 91–95·193–200). 재료 사진·추천·링크·미리보기의 생산자도 Recognition 계약 34–37·41–42와 W 46–59·86–114·177–191, recommendations.py 109–117의 정적 연결이 일치한다. |
+| 미조사 | 배포 환경, 전체 소비자별 응답·테스트·예외 분기, 아래 Unfinished 참조. |
+
+### 표의 근거 약칭
+
+`계약` = D3 API v1.1, `V` = Validation v1.1, `D1` = v4, `D2` = D1 v4·D3 v1.1 반영판, `D5` = v2.3, `AGENT` = D3 v1.1 팀 승인 전, `v5` = 12/10 최종본. 코드 약칭은 `main` = app/api/main.py, `S` = app/schemas/contracts.py, `SS` = app/services/sessions.py, `AC` = app/services/agent_cooking.py, `J` = app/services/jobs.py, `W` = app/workers/jobs.py, `E` = agent/entrypoints.py, `OA` = backend/openapi.json, `R` = code/docs/evidence/recognition/final/recognition-integration-contract.md, `I` = code/docs/evidence/integration/pr129-130-integration.md. 서비스 파일명만 적은 경우 `code/backend/app/services/` 아래다. 코드 근거는 모두 기준 스냅숏에 있다.
+
+## Decisions and why
+
+조사 중 확정한 프로젝트 결정은 없다. 아래 내용은 3.3에 따른 추천이다. 본문 표의 D3 판을 적용했고, 코드를 작성한 사람이 실제로 참고한 판은 별도 증거가 있을 때만 적었다. 작업 명세 128은 Backend 담당자가 D1 v4·D3 v1.1·D4 v1.2·D5 v2.3·D6 v0.3을 참고했다고 전한다(간접 진술). 이 진술은 개별 코드의 출처를 증명하지 않는다. 표의 ‘미확인’은 정적 코드 근거가 있다는 뜻이며 동작 자체는 미검증이다.
+
+| ID | 대상 | 범위 분류 | 유형 | 근거 A·B | 현재 동작 | 참조 판 추정 | 영향 | 추천안 |
+|---|---|---|---|---|---|---|---|---|
+| F-C2-01 | POST /v1/sessions/{session_id}/utterances ↔ POST /v1/sessions/{session_id}/questions · POST /v1/sessions/{session_id}/voice-intent | v5 포함(v5 358–372) | 명세-코드 | 계약 141·153·186 ↔ main 279–290, S 181–196, SS 75–88, cooking_voice.py 18–31 | 미확인. 질문은 question, task_id? → answer, state_changed=false. 분류는 text → next_step/cooking_question/no_action. 현재·다음 설명은 라벨 조회. SAFETY 분기는 no_action으로 끝난다. | 분리 대응은 추정. #107 본문 14·31–32는 당시 구현 진술 | 제출 필수 | 두 동기 API와 Flutter 후속 이벤트 계약을 문서화할지 결정. 안전 신고/보류는 별도 승인. |
+| F-C2-02 | GET /v1/sessions/{session_id}/videos ↔ GET /v1/reference-video | v5 포함(v5 428–434) | 명세-코드 | 계약 140 ↔ main 559–561, S 168–174, OA 2672 | 미확인. 세션 ID 대신 q, status/items 대신 videos[{title,url}]. | 미검증 | 제출 필수 | 세션 원본 영상과 검색 결과의 소비자 계약 결정. 검색 경로를 채택하면 원본 영상 구분은 별도 필드로 합의. |
+| F-C2-03 | GET /v1/appliance-candidates | v5 포함(v5 135–137·413) | 미구현 | 계약 125·151, D1 19 ↔ main 476–502·627 | 미확인. 카탈로그 모델 목록과 상세만 확인. | 미검증 | 제출 필수 | ThinQ/가상 DB 후보 계약과 현재 수동 등록의 시연 범위를 결정. |
+| F-C2-04 | DELETE /v1/user-appliances/{appliance_id} | 기술상 필요(v5 135–141) | 미구현 | 계약 129·151 ↔ main 481–494·627 | 미확인. 등록·목록만 확인. | 미검증 | 제출 후 | 사용 중 가전 보호를 포함해 삭제의 제출 포함 여부 결정. |
+| F-C2-05 | GET /v1/user-appliances/{appliance_id}/status | v5 포함(v5 413·615) | 미구현 | 계약 142·252 ↔ S 238–249, main 481–502·627 | 미확인. connection은 등록 데이터의 표지이며 실시간 상태 응답 경로 없음. | 미검증 | 제출 필수 | 조회·Mock·수동 안내 각각의 화면/API 계약 결정. 가전 완료와 식품 안전은 분리. |
+| F-C2-06 | GET /v1/preference-options | v5 포함(v5 138–141·291–298) | 미구현 | 계약 131·152, D2 60 ↔ S 31–55·203–205, main 408–420·627 | 미확인. 세션 입력으로 취향을 전달하며 옵션/우선순위 조회 경로는 없다. | 미검증 | 제출 필수 | S04가 검증된 옵션과 기본값을 어느 생산자에서 받는지 확정. |
+| F-C2-07 | GET /v1/me/preferences · PUT /v1/me/preferences | v5 포함(v5 138–141) | 미구현 | 계약 138–139, D1 38 ↔ main 428–458·627 | 미확인. /me는 동의·활성 세션·가전 IDs 반환. | 미검증 | 제출 후 | 세션별 설정과 영속 기본값 구분. 2차 기능의 제출 여부 결정. |
+| F-C2-08 | PUT /v1/me/preferences/recipes/{recipe_id} | 기술상 필요(v5 138–141) | 미구현 | 계약 143, D1 37 ↔ main 428–458·627, S 36–41 | 미확인. 세션 preferences는 메뉴별 영속 선호 저장이 아니다. | 미검증 | 제출 후 | D1 선택 범위대로 명시적 저장을 별도 승인. |
+| F-C2-09 | POST /v1/sessions/{session_id}/final-photo | 미정(v5 438–450에 사진 저장 항목 없음) | 미구현 | 계약 144·154, D2 73 ↔ main 321–381·627 | 미확인. 조리 중 사진과 완료 후 JSON 저장만 있다. | 미검증 | 제출 후 | 선택 기능을 제출 범위에서 분리할지 결정. |
+| F-C2-10 | POST /v1/guest-tokens · AUTH_REQUIRED · X-Demo-User | 기술상 필요(v5 131–141) | 명세-코드 | 계약 58·281·316·325 ↔ main 139–147·423–425, guests.py 13–38 | 미확인. 고정 Bearer 및 만료 게스트를 허용하고 무효 인증은 401. 로컬 데모 헤더 처리 없음. | #114 14–18은 로그인 화면 동작 진술. 판 참조 미검증 | 제출 후(로그인 추가) | 게스트 발급·만료·동의 계약을 채택할지 결정. 로그인은 B5로 별도 판단. |
+| F-C2-11 | GET /v1/catalog/appliances/{model_code} · POST /v1/user-appliances | v5 포함(v5 135–137) | 명세-코드 | 계약 127·151 ↔ main 486–502, S 238–246, code/backend/app/repositories/catalog.py:44–50 | 미확인. 상세는 사양 조회. 등록 source는 catalog만, candidate_id 미지원. | 미검증 | 제출 필수 | 사양 조회와 실제 연동 후보를 별개 계약으로 두고 등록 응답과 201/200 조건을 확인. |
+| F-C2-12 | GET /v1/catalog/recipes · POST /v1/recognitions/text | v5 포함(v5 175–186·217–229·634) | 명세없음/영역간 | 계약 116–144, R 38–39·51–58 ↔ main 505–526, catalog.py 53–68, text_recognition.py 20–60 | 미확인. 카탈로그 부분 일치, TEXT는 원본 버전 확인 후보와 status/items/issues/message/safety_notice 반환. 공통 동일 메뉴 decision 미전달. | #134 24 및 I 14는 #129 텍스트 경로 채택 기록 | 개발 재개 차단(B4) | 기존 동기 응답에 decision/menu를 추가하는 안과 신규 API를 결정. 기존 재료 분기와 기능 꺼짐 경로를 계약에 포함. |
+| F-C2-13 | POST /v1/recommendations · GET /v1/recommendations/{set_id} | v5 포함(v5 231–243) | 명세없음 | 계약 137, R 35 ↔ main 529–535·564–573, recommendations.py 11·40–117 | 미확인. 새 추천은 세트·커서, 만료·입력 revision을 갖는 별도 흐름. 이전 API도 존재. | R 35는 현재 계약 진술 | 제출 필수 | 새 추천·더보기와 이전 매칭 API의 소비자를 확인해 별도 계약으로 기재. |
+| F-C2-14 | POST /v1/cooking-speech | v5 포함(v5 358–367, D1 56·60) | 명세없음 | 계약 116–144 ↔ main 156–157·539–551, S 177–178, OA 2142 | 미확인. text → audio/wav, no-store, 음성 전용 요청 제한. | 미검증 | 제출 필수 | 앱 소비와 텍스트 대체를 확인하고 합성의 성공/실패 계약 명시. |
+| F-C2-15 | GET /v1/catalog/vector-search | 기술상 필요(v5 217–243) | 명세없음 | 계약 116–144, D5 17 ↔ main 461–473, OA 1755 | 미확인. q·kind로 최대 3개 샘플 후보 조회. | 미검증 | 제출 후 | 제품의 동일 메뉴 판정과 구분하고 노출 범위를 결정. |
+| F-C2-16 | POST /v1/menu-recognitions[dish_photo].result | v5 포함(v5 167–173·634) | 영역간 | R 40·67–73·106 ↔ W 62–83, code/frontend/lib/prototype/prototype_flow.dart:762·815 | 미확인. 이름만 반환, recipe_ids 빈 배열. Flutter가 이름 기반 카탈로그 조회. | R 40의 현행 서술과 코드 일치 | 개발 재개 차단(B4) | Celery 안에서 동일 메뉴 후보를 반환하는 안을 합의하고 앱 재검색 제거 조건을 정한다. |
+| F-C2-17 | POST /v1/menu-plans · executable | v5 포함(v5 300–321·633) | 명세없음 | 계약 116–144, R 81·146·163 ↔ main 619–624, S 384–400, E 65–68 | 미확인. menu, servings, allow_external → job → executable=false 미리보기. | R 81은 확정 API 진술 | 제출 필수 | 비실행 미리보기 및 외부 검색 권한·기본값을 별도 계약으로 반영. |
+| F-C2-18 | Session.tasks[].label · Session.cooking.current_actions[].instruction · 단계별 분량 | v5 포함(v5 344–354) | 영역간 | D1 56, D2 62·69 ↔ S 73–96·403–418, AC 66–74·111–143, code/frontend/lib/plan/cooking_plan_api.dart:407·449–479 | 미확인. label은 Planning instruction 복사, current_actions는 instruction과 확인 메타데이터. 분리된 단계 제목/상세/분량은 이 두 표시 모델에 없다. | I 9는 #130 실경로 채택 기록 | 개발 재개 차단(B1) | 기존 필드는 유지하고 구조화된 제목·설명·재료 분량의 생산 위치와 참조 키를 합의. |
+| F-C2-19 | POST /v1/sessions · base_servings · POST /v1/sessions/{session_id}/replan | v5 포함(v5 267–277·291–298) | 명세-코드 | 계약 116·132·150, R 118–127 ↔ S 36–70·203–205, SS 106–135, detailed_planning.py 20–44, OA 3505 | 미확인. 1–20 정수, 선택 recipe ID, auto_generate+detailed 필요. replan은 servings/preferences 변경만 하고 저장된 base_servings는 유지. reference replan은 422. | I 15, #134 25는 #129 채택 기록 | 개발 재개 차단(B3) | 원본 인분과 목표 인분 계약을 분리. 결측 사용자 확인·DB 근거 우선순위·원본 인분 변경 절차를 결정. |
+| F-C2-20 | POST /v1/sessions/{session_id}/events · /finish · GET /v1/sessions | 기술상 필요(v5 438–450), 결과 요약은 v5 포함 | 명세-코드 | 계약 120·122·134, D2 73 ↔ main 314–318·359–361·384–405, S 82–96·324–335, SS 245–257 | 미확인. events/finish는 Session이고 이력 목록은 Saved만 투영. 별도 실제 시간·보정 요약 모델 없음. 완료 실패는 CONDITION_UNMET. | 미검증 | 제출 필수 | Session 유지 여부와 완료·이력 필드를 앱과 합의. |
+| F-C2-21 | EVT-13 · task_completed.measurement · safety_confirmed | 기술상 필요(v5 397, 결정 D-001·D-002) | 명세-코드 | 계약 176·234–259 ↔ S 285–311, AC 115–116·167–187, cooking-session-contract.md 219·221·228–234 | 로컬 과거 경로 I 57–61. 현재 스냅숏에서 완료 요청에 측정 결합. D-002 이후 동작 미검증. | I 10–11은 #130 채택 기록 | 제출 필수 | 결정 그대로 적용. 온도계 응답/입력·오류·회귀 제거와 서버 최소 시간·명시 확인 보존을 함께 검증. |
+| F-C2-22 | hold:safety · safety_reported · safety_acknowledged · SAFETY_HOLD · SHOW_SAFETY · HEAT_OFF/NO_SMOKE/NO_FLAME | 기술상 필요(v5 372·397·409–413) | 미구현 | 계약 173–186·220·265–269·306–308, V 44·47·66 ↔ S 87·280–311·437–467, AC 167–187, cooking_voice.py 18–31, J 101–118 | 미확인. hold enum은 있지만 외부 이벤트 및 이 사진 Job 스키마에 위험 보류/해제 경로 없음. | 미검증 | 제출 필수 | 위험 신고·보류 폴백·해제·뒤늦은 위험 처리 계약을 별도 안전 승인. |
+| F-C2-23 | setting_decided · task_started · heating_started · time_extension_requested | 일정 전체 자동 재계산은 v5 명시 제외(v5 424·629), 나머지 가전/시간은 v5 포함(v5 399–426) | 명세-코드 | 계약 169–172·185·315 ↔ S 280–311, SS 193–214, AC 146–155 | 미확인. task_started는 Agent 내부 자동 호출. 앱의 가전 승인/가열 시작/연장 이벤트 없음. | I 9는 Agent 실행 채택 기록 | 제출 필수 | 전체 재계산을 제출 계약에서 제외. 단계 보정과 가전 사용자 승인·가열 시작 기록은 별도 범위·안전 승인. |
+| F-C2-24 | POST /v1/sessions/{session_id}/photos · PHOTO_CHECK_UNAVAILABLE · EXTENSION_LIMIT | v5 포함(v5 374–397·426) | 영역간 | 계약 121·202–220, AGENT 44, D5 466·613 ↔ SS 138–182·193–240, W 198–210, J 101–118, S 437–467 | 미확인. Agent 세션은 사진 거절. reference는 별도 관찰, 그 외 모듈 사진/재개는 기본 fixture. stale·revision 검사, waiting_input·확인 전 완료 보관은 있으나 delta/안전 적용 없음. | #107 14·31–32는 당시 로컬 진술. E 8 및 W가 기준 | 제출 필수 | 실행 조리 사진을 Engine에 연결할지와 안전 조건을 결정. Fixture 검증을 실물 판단 증거로 사용하지 않는다. |
+| F-C2-25 | UNSUPPORTED_RECIPE · PREREQUISITE_UNMET · CONDITION_UNMET · UNSUPPORTED_TYPE · RATE_LIMITED · error.details | 기술상 필요(v5 614–618) | 명세-코드 | 계약 284–300, V 51·74 ↔ main 114–136·155–172, SS 15–34·193–214·245–254, AC 95–106·174–186, photos.py 13–33 | 미확인. envelope 및 AUTH_REQUIRED는 일치. 미지원 legacy 메뉴는 422 PLAN_RULE_MISSING, 미디어는 UNSUPPORTED_MEDIA_TYPE, details는 빈 객체, 429 Retry-After 미설정. Agent 충돌 접미사는 409, 나머지 거절은 422. 일반 완료 confirm_unmet 필드는 수용하나 SS·AC에서 분기하지 않는다. | 미검증 | 제출 필수 | 앱 복구 분기와 오류 코드·상태·details를 표로 합의. 안전/선행 조건 완화는 별도 승인. |
+| F-C2-26 | plan_version · receipts · Job.waiting_input · worker 제한 | 기술상 필요(v5 616–618) | 명세-코드 | 계약 64–68·195·201–206·210·313·327 ↔ main 186–232, SS 221–238, J 7–33·101–118, code/backend/app/repositories/db.py:19–40·79–85, code/backend/app/workers/broker.py:24–39, W 224–235 | 미확인. SQLite BEGIN IMMEDIATE·receipts, 이벤트 별도 키, 계획 300초, 사진 90초/soft 45/hard 55, 답변은 queued로 복귀·새 90초. 상세 계획은 워커의 같은 실행 재시도에서 제외. | 미검증 | 제출 필수 | 확인한 멱등·job 전이와 보유 시간 차이를 계약화. 앱 폴링과 재시도 경계는 검증 필요. |
+| F-C2-27 | AGENT_MODULE · planning-3.0 · cooking-session/v1 | 기술상 필요(v5 495–522·617) | 영역간 | AGENT 9·16·31–44, V 75 ↔ E 7–8·16–32·71–96, detailed_planning.py 20–67, J 74–98, AC 37–108, config.py 8–16 | 미확인. C0 run_plan은 Agent 경로로 바꾸면 평탄화 거절. 현재 기본 fixture와 reference와 detailed는 별개. 상세는 Backend 검증과 READY 사전 호출을 통과해야 ready, 그 외 plan_failed/완료 Job. AC는 내부 버전·task revision CAS 후 외부 세션 저장. | I 9·12는 #130 채택 기록 | 제출 필수 | 모드별 계약 확정. Backend 소유자·저장과 Agent 제안 책임 유지. 공용 일정 모듈과 장치 전송은 별도 결정. |
+| F-C2-28 | backend/openapi.json | 기술상 필요(v5 616–618) | 영역간 | 계약 12·159 ↔ OA paths 7–3150, Complete 3366–3402, CreateSession 3505, Session 4368 ↔ main 279–290·423–425·524–535·619–624, S 58–62·82–96·291–296 | 미확인. 질문·분류·guest·text·추천 POST/GET·menu-plans 7개 누락. Complete 안전 필드와 세션 상세 계획·cooking 필드 반영 누락. | 파일 생성 시점과 작성자 의도 미검증 | 개발 재개 차단(계약 동기화) | 승인된 라우터 계약에서 OpenAPI를 재생성하고, 계약/사용자 앱과 함께 검증. |
+| F-C2-29 | Idempotency-Key · CONSENT_REQUIRED · 링크 플래그 | 기술상 필요(v5 133·617) | 명세-코드 | 계약 64·282, R 110, #134 23 ↔ main 254–264·349–356·374–381·524–546·600–624, menu.py 79–100, config.py 19–21 | 미확인. 모든 POST에 키를 받지 않는다(questions, voice-intent, text, speech, guest). 동의는 조리/메뉴 사진 요청과 이력 저장 등에 적용되고 세션 생성 라우트에는 없다. 구 링크 플래그는 현 이름과 다름. | 구 플래그 폐기 및 이름은 #134 진술 | 제출 필수 | 동기 조회형 POST의 예외와 기능별 동의 표를 문서화. 서버와 배포가 쓰는 플래그 이름 대조. |
+
+### B1~B5 관련 사실
+
+- **B1 조리 단계**. v5 344–354의 현재 단계·재료/분량·방법과 D1 56, D2 62·69가 표시 기준이다. `POST /v1/sessions` → S 36–70 → 상세 검증(detailed_planning.py 20–67) → J 74–87에서 READY 저장 → start/events(main 309–318) → AC 111–155의 화면 응답 → Flutter cooking_plan_api.dart 407·449–479의 소비. READY 거절은 plan_failed, 상세 조회 전용은 start 시 409(SS 91–103). 선택지는 Planning의 구조화된 작업 속성을 Backend가 화면용으로 투영하거나, Backend가 등록된 원본/계획에서 결합하는 것이다. **추천**은 Planning이 근거 있는 제목·설명·단계별 재료량을 생산하고 Backend가 일관되게 투영하는 안이다. Backend가 instruction을 잘라서 분량을 추측하는 방식은 근거를 잃는다. 합격 기준은 계획·시작·재조회에 같은 task ID로 세 값이 보이며 이전 레시피의 결측도 화면에서 안전하게 표시하는 것이다.
+- **B2 D-001·D-002 반영 위치**. 현재 외부 완료 요청은 `task_completed` → S 285–311 → AC 167–187 → Agent 확인/완료 → SS 193–200에서 저장한다. 측정 없는 요청은 현재 CORE 단계에서 422. 기존 SAFETY_CONFIRMATION은 `safety_confirmed`와 422 `SAFETY_CONFIRMATION_REQUIRED`를 쓴다. Agent의 서버 시각 비교는 engine.py 203–208에 있다. D3의 정확한 중심온도 문장은 이 사본에선 259행(261행은 보류 절 제목)이며 176·234–251·253·339도 같이 대조해야 한다. OA에는 현행 측정/확인 필드부터 빠져 있다. #134 22의 폐기 표현은 #129 선택 문맥이며 동일한 문자열 `SAFETY_MINIMUM_UNMET`이 현재 Agent에 실제로 존재한다. **추천**은 이미 정한 확인 흐름에 맞추고, 체크 전·최소 시간 전에는 상태·외부 버전 불변, 허용 시 완료, 사진만으로 통과 불가를 재검증하는 것이다. 가라아게 정책의 실제 min_elapsed_sec 값은 미검증.
+- **B3 기준 인분**. D3 API-01/22, D2 S04에는 목표 인분이 있고 원본 인분 필드는 스냅숏 S 58–70에서 추가돼 있다. #134 24–25, I 15에서 1,676개 중 1개라는 집계와 사용자 확인 우회가 보고됐다. 공용 DB 재집계는 미검증. 상세 호출은 그 값을 Planning으로 넘기고, 실행 가능하지 않으면 J 74–85가 세션을 plan_failed로 남긴다. **추천**은 원본 근거 우선 규칙과 결측만 사용자 확인하는 방식을 함께 두고, 목록 매핑과 값 충돌은 DB 트랙에서 확인하는 것이다. 검증 기준은 원본 있음/없음, 잘못된 recipe ID, 원본 수정과 목표만 변경하는 재계획을 구분하는 것이다.
+- **B4 메뉴 판정**. R 38–40·51–73·104–110에 메뉴명/자연어 메뉴/완성 음식 사진 3건이 ‘협의·필수’로 적혀 있다. 작업 명세가 지정한 `code/docs/contracts/recognition-integration-contract.md` 경로는 스냅숏에 없고, 전달 사본 및 #143의 실제 경로인 R에 있다. 현재 GET은 검색, TEXT는 `run_menu_recognition_detailed(TEXT)`, 완성 사진은 직접 `recognize_dish`로 관찰 후 앱 조회. E 47–51의 `run_menu_request`는 세 경로에 연결되지 않았다. **추천**은 기존 동기 TEXT에 `decision`·`menu`를 추가하고 사진은 기존 Celery Job에서 candidate 필드를 확장하는 안이다. 동일 메뉴 판정은 `allow_external=False`, `NO_FALLBACK`에서 별도 버튼과 `/v1/menu-plans` 미리보기만 연결한다. 기존 재료 분기·텍스트 꺼짐·모호/재촬영·DB_MATCH/NO_FALLBACK과 사진 결과의 기존 소비를 확인한 뒤 재개한다. #107의 로컬 OpenAI 검증은 당시 주장이다. 현재 사진 판단은 재료·완성·reference·Agent Cooking의 경로가 각각 다르고, 현재 세션 질문 핸들러는 라벨을 반환한다.
+- **B5 인증**. v5 131–141과 D1 온보딩은 동의·주방 정보를 다룬다. 계약 325행(운영 제안)은 고정 Bearer와 로그인 API 없음, 281행은 401 복구다. main 423–425 → guests.py 13–38의 발급/만료 → main 139–147의 소유자 확인 → GET /me 및 동의(main 428–458) 경로가 존재한다. 제한 꺼짐 403, 일일 한도 429, 토큰 실패 401, 동의 부족은 필요한 기능에서 403이다. #114 14–30의 소셜 로그인은 프로토타입에서 준비 중 안내를 띄운다. **추천**은 체험 토큰을 현재 인증 후보로 정하고 만료/동의 복구를 계약에 적는 것이다. 별도 로그인은 범위 결정 사항이며 B5는 재개 차단으로 분류하지 않는다.
+
+### 실행 기본값과 증거 수준
+
+- `compose.yaml:5–9`는 APP_ENV=local, AGENT_MODULE 기본 fixture, RECOGNITION_VISION_PROVIDER 기본 빈 값. `compose.ec2.yaml:28–34`는 dev, 게스트 20/3600초, Recognition provider openai, 상세 Planning/Cooking on을 선언한다. 소스 기본은 config.py 8–23 기준 fixture 모듈, local, 게스트 꺼짐/3600초, 상세 Planning/Cooking·TEXT·영상 링크·메뉴 미리보기 off, PLANNING_FIXTURE는 local/test에서 명시 활성화해야 한다. 실제 실행 환경 override는 미검증.
+- Broker는 task ID에 attempt를 포함하고 late ack 및 worker 손실 재큐 설정을 사용한다(broker.py 6–19·24–32). W 26–43·141–167·211–248에서 attempt, execution ID와 deadline 비교를 확인했다. 사진 결과 적용과 stale 판정은 트랜잭션 내부(J 101–118). 사용자 동의·히스토리·파일 저장과 외부 PostgreSQL 가전/카탈로그는 별도 저장 경계를 가진다(main 349–356·374–405·437–450, db.py 19–40, catalog.py 44–68).
+- I 47–89의 실호출·브라우저 검증은 **통합 브랜치의 로컬 기록**이다(가라아게 완료·저장·이력과 링크 포함). 배포 E2E와 실행 이미지 확인은 보고서에서도 미검증(final-integration-report.md 24·93). 본 조사에서 재실행한 검증은 없다.
+
+## Verification
+
+실제로 읽은 파일 또는 읽은 부분이 있는 파일을 아래에 열거한다.
+
+- `audit/`: `정합성_전수조사_작업명세.md`, `decisions.md`, `prep-notes.md`, `id-index-summary.md`, `id-index.csv`, `prs.tsv`, `prs/107.md`, `prs/114.md`, `prs/134.md`, `prs/143.md`.
+- `sources/`: `README.md`, `10_plan/기획_V5_원샷원쿡_(최종본).md`, `20_spec/D1_요구사항_명세서(최종_확정_개발본).md`, `20_spec/D2_화면_설계서(D1_v4·D3_v1_1_반영_완료).md`, `20_spec/API_-_Contract.md`, `20_spec/Validation.md`, `20_spec/AGENT_-_Contract.md`, `20_spec/D5_Agent_기능_명세.md`, `50_team_delivery/recognition_안지성/recognition-integration-contract.md`.
+- `code/backend/`: `openapi.json`, `compose.yaml`, `compose.ec2.yaml`, `agent/entrypoints.py`, `agent/cooking/engine.py`, `app/api/main.py`, `app/core/config.py`, `app/repositories/{catalog,db,user_appliances}.py`, `app/schemas/{contracts,ingredient_recognition,recommendations}.py`, `app/services/{agent_cooking,catalog_embedding,consents,cooking_speech,cooking_voice,detailed_planning,fixture_agent,guests,jobs,maintenance,menu,photos,planning_preview,recommendations,reference_photo,reference_video,sessions,text_recognition}.py`, `app/workers/{broker,jobs}.py`.
+- `code/`: `docs/contracts/cooking-session-contract.md`, `docs/evidence/recognition/final/recognition-integration-contract.md`, `docs/evidence/integration/{final-integration-report,pr129-130-integration}.md`, `frontend/lib/plan/cooking_plan_api.dart`, `frontend/lib/prototype/prototype_flow.dart`.
+- D3 API 표, 라우트 데코레이터, OpenAPI paths를 로컬 파일에서 구조화해 개수와 누락을 검산했다. 실제 서버, 네트워크, DB, Git 및 코드 실행은 하지 않았다. 테스트 통과 수치를 이 커밋의 실측 결과로 사용하지 않았다.
+
+## Unfinished
+
+- **미조사 목록**. 전체 응답 모델의 필드별 OpenAPI 비교, 미들웨어의 각 실패 분기, 이미지 보존 정책 전수검사, 앱 폴링·재시도 전수 추적, D6와 Backend 테스트 파일 매핑, D4 마이그레이션 조인, DB 원본 인분 집계·데이터 매핑, 명세에만 있는 색인 문자열 전체 분류, 모든 PR 판 참조, 승인된 dev 배포·실기기 동작과 WIP 변경은 미검증. 두 코드를 포함한 전체 안전 보류 테스트는 정적 불일치를 확인했으며 통과 여부는 미검증.
+- **다른 트랙에 넘길 영역간 의심**. T-C1: Cooking 사진 체크 입구의 Backend 미연결, 직렬 단계 활성화와 D5 병행 계약, 가라아게 정책의 최소 시간 값·검증, B1 재료량의 생산자. T-C3: SQLite records/outbox/receipts와 D4 정규 테이블, 원본 인분 DB 근거와 사용자 입력 충돌. T-C4: 단계 카드의 label/상세 필드, TEXT·사진 후보와 fallback, 완료 요약·로그인 화면·게스트 복구. T-C5: #107의 실호출 범위, #134 통합의 배포 SHA와 기능 플래그, OpenAPI의 생성 시점.
+
+## Next
+
+총괄이 B1의 필드 생산자·형식, B3의 원본 인분 우선순위, B4의 추가 응답 필드와 소비자 전환을 먼저 결정표에 올리고, B2는 기존 결정을 안전 최소 시간 회귀로 검증한다. 확정된 계약에 맞춰 Backend·Agent·Flutter 담당자와 OpenAPI 갱신 순서를 정한다.

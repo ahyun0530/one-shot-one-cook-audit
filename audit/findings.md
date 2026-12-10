@@ -1,0 +1,65 @@
+# 통합 목록 (findings) — v0.2 (2026-12-11 01:00, V 교차 검증 반영)
+
+- 출처: 트랙 보고서 `reports/T-S1.md`, `T-C1.md`~`T-C5.md`(기준 커밋 00583c3). 교차 검증 `reports/V1-astra.md`(FAIL: 정정 필요), `reports/V2-opus.md`(PARTIAL). 두 검증의 지적은 main이 원문으로 다시 확인했다.
+- F 번호 대응: 보고서의 `F-T-C1-xx`·`F-T-C3-xx`는 이 문서에서 `F-C1-xx`·`F-C3-xx`로 줄여 쓴다.
+- 영향: **차단** = 개발 재개 차단, **필수** = 제출 필수, **후** = 제출 후. 판정: 확정 / 기각 / 보류.
+
+## 0. 12/11 오전 결정 순서 (두 검증자 공통 제안)
+
+1. **G16** 미검수 자동 생성 계획의 조리 시작 (안전) — G3·G4의 전제
+2. **G3** 안전 최소 시간 값·기산 작업 (안전)
+3. **G4** 기준 인분
+4. **G2** 단계 제목·상세·분량
+5. **G5** 메뉴 인식 3건
+6. **G6** 단일 출처(D-0) · **G7** 버전·이벤트 층
+7. **G1** OpenAPI 재생성 (위 결정 반영 뒤)
+
+## A. 개발 재개 차단
+
+| G | 쟁점 | 관련 F | 사실 (검증 반영) | 선택지·추천 | 결정 종류 | 판정 |
+|---|---|---|---|---|---|---|
+| G16 | **미검수 자동 생성 계획으로 조리 시작** | F-S1-13 | v5:633은 "검증되지 않은 자동 생성 계획의 무조건 실행"을 제외. 코드의 자동 생성 계획은 `verified:False, human_reviewed:False`(autogen.py:321)인데 READY면 시작 가능(CS:216–219). D4:165·169는 imported의 개인화·일정 생성·인분 임의 채움 금지. **대표 시연 가라아게가 이 경로**(통합 보고서 58·63) | ① 시연 메뉴만 허용(플래그·표시 문구) ② 검수된 레시피만 ③ 현행 유지. v5는 "무조건" 실행만 제외하므로 ①이 가능한 해석 | **안전·개별** | 확정(V1·V2) |
+| G3 | **B2 D-001·D-002 적용과 안전 최소 시간** | F-C1-02·03·04, F-C2-21, F-C4-02·14, F-C5-1, F-S1-31·보완절 | 실행 경로가 안전 단계에서 측정을 요구(autogen.py:306·312, validator.py:194–202, agent_cooking.py:172–184). **저장 JSON Schema에는 measurement 필드가 없다**(추가 필드 금지, cooking-event/response.schema.json) — v0.1의 "Schema에도 남음"은 **기각**. 자동 생성 정책 `min_elapsed_sec`=0(autogen.py:415), 검사는 **해당 작업 자신의 started_at부터**(engine.py:206). 75℃·60초(safety_rules.json:7)는 측정 유지값. D3 `safety_check.method`에 사용자 확인 없음(API:93). `MEASURE`가 재촬영 초과·연장 한도에도 쓰임(API:205·217·312). 앱은 `SAFETY_MINIMUM_UNMET` 전용 안내 없음(F-C4-14) | 결정할 것: (a) 최소 시간을 **가열 작업**에 둘지 **SAFETY 확인 작업**에 둘지(확인 작업은 가열 뒤 시작하므로 가열 시간을 세지 못함) (b) 값 (c) `MEASURE`는 값 유지·의미를 "직접 확인"으로(T-S1) (d) D3 EVT-13 삭제, `task_completed + safety_confirmed` 정의 | **안전·개별** | 확정 |
+| G4 | **B3 기준 인분** | T-S1 B3, F-C1-05·06, F-C2-19, F-C3-10·11·12, F-C4-03, F-C5-3 | 코드: 원본→사용자 입력→결측 LIMITED, 출처 SOURCE/USER_CONFIRMED/UNKNOWN(autogen.py:195–203·322). D3·OpenAPI에 `base_servings` 없음. **입력 범위가 셋**: 화면 1·2·3·4·6, HTTP 정수 1–20, Agent Decimal. 김주원 CSV 2,700행은 빈 값 없으나 **출처가 원본 600·추정 236·기본값 1,864** → 그대로 DB에 넣으면 SOURCE로 표시됨. 운영 카탈로그와 **키 대응 후보는 있다**(CSV:1159 MF-8 ↔ MF-8-v1, 원천 ID 8) — v0.1의 "이을 키 없음"은 **기각**, 전체 매핑은 미확인. D4:165·169(imported는 인분 임의 채움 금지)와 사용자 입력 환산이 직접 충돌 | 원본 우선 + 결측만 사용자 확인 + 출처 기록. 추가로 정할 것: imported 레시피에서 사용자 입력 환산을 허용할지(D4:169 수정 여부), 입력 범위 하나로 통일, CSV는 원본 600건만 DB 보완 후보 | 한부용 결정 | 확정 |
+| G2 | **B1 단계 제목·상세·분량** | T-S1 B1, F-C1-01, F-C2-18, F-C4-01 | 요구는 D1:46·56에 있으나 **필드 정의**가 없다. **label이 두 가지**: Planning `CookingTask.label`은 작업 분류값이고 정책이 사용(autogen.py:415 `label=='SAFETY'`), Session `tasks[].label`은 instruction 복사(agent_cooking.py:71). 분량은 처음 쓰는 재료만 instruction 뒤에 덧붙음(autogen.py:245–249). 앱은 Session label을 카드·음성에 씀 | ① Planning에 `title`·단계별 `ingredients[{name,amount_text}]` 신규, Backend가 같은 task ID로 투영, Session `label`은 호환용 유지(T-C1·C2·C4) ② Backend가 기존 데이터로 조합(T-S1). Planning label은 제목으로 재사용 금지. 합격: 같은 재료 재사용·분량 미상 단계에서 총량 중복 표시 없음 | 한부용 결정 | 확정 |
+| G5 | **B4 메뉴 인식 3건** | F-C1-07~10, F-C2-12·16·17, F-C4-04·05, F-C5-4·7 | `run_menu_request`(#138)는 Backend 호출 0건. **기본값이 `allow_external=True`**(menu_flow.py:60). 메뉴명=카탈로그 부분 일치, 자연어=TEXT 후보, 요리 사진=이름만 받고 앱 재검색. D3에 `recognitions/text`·`menu-plans` 없음. compose에 `TEXT_RECOGNITION_ENABLED`·`AGENT_MENU_PLANNING` 없음 → 코드 기본값으로는 503(config.py), 실제 dev 주입은 미확인. `menu-plans` 요청은 기본 `allow_external=true`, 결과 `executable=false`(F-C2-17). 알레르기·조건 탈락 분기의 사유 매핑 차이(F-C1-10) | 안1: 기존 동기 TEXT에 `decision`·`menu`·`decision_reason` 추가, 사진은 기존 Celery Job 확장, 호출부에서 `allow_external=False` **명시**. 미등록 단일 메뉴(EXTERNAL_SEARCH_DISABLED)에만 미리보기 제안, 알레르기·제외 조건에는 웹 제안 금지(RC:93–96). 3건 제출 포함 여부와 dev 플래그 결정 | 한부용 결정 + 인프라 확인 | 확정 |
+| G6 | **단일 출처(D-0)** | F-S1-09·25·26, F-C5-9 | API:12(타입→OpenAPI 생성, 충돌 시 계약 먼저 수정), D5:33(`app.schemas.contracts`), agent-backend-handoff.md:3(그 문서와 충돌할 때 소스·Schema 우선)이 정본의 역할·우선순위를 서로 다르게 적는다. Agent 쪽에서 D5 v2.3을 본 진술은 확인 안 됨 | D-0에서 편집 원본, 경계별 타입, 생성 산출물, 충돌 시 처리 순서를 지정(추천: 모노레포 `docs/specs/` + 생성 OpenAPI). 판·링크 정비(F-S1-26, F-C5-9)는 별도 | 한부용 결정 | 확정 |
+| G7 | **버전·이벤트 층 정의** | F-S1-02·06·08, F-C1-11, F-C2-27 | `plan_version` **의미가 다름**: D4는 계획 버전(기본 1)+별도 state_version, D3는 상태 버전(생성 시 0), 코드는 세션·Agent 두 버전(agent_cooking.py:5–6). 이벤트 이름은 API(EVT)와 CS에서 일부만 같음. 진입점 목록은 AGENT·D5·코드가 모두 다름 | 관찰된 대응표는 main이 작성 가능. 버전 의미·초기값은 결정 필요. EVT-10·11(보류·해제)은 G12, EVT-13은 G3에서 개별 결정 | 한부용 결정(v0.1의 자동 추천은 **기각**) | 확정 |
+| G1 | **openapi.json이 코드보다 뒤처짐** | F-S1-07, F-C2-28, F-C4-15, F-C5-5 | 라우터 7개 경로 누락(main.py:279·286·423·524·529·534·619). `Complete`에 `safety_confirmed`·`measurement` 없음, 세션 생성은 구 `CreateSession` 참조, `base_servings`·`auto_generate`·`guide_mode` 없음 | **G2~G5 결정과 D-001 반영 뒤** 라우터에서 재생성하고 CI 차이 검사 추가. 지금 재생성하면 없앨 측정 필드가 계약에 박힌다 | 절차만 자동 추천 | 확정 |
+
+## B. DB 명세(D4)와 실제 저장
+
+| G | 쟁점 | 관련 F | 사실 요약 | 추천안 | 영향 |
+|---|---|---|---|---|---|
+| G8 | D4 PostgreSQL 16표 ↔ 실제 SQLite `records` JSON (D4:11 세션당 레시피 1개는 D3 API:116 recipe_ids 1~2와도 충돌) | F-S1-01·03·04, F-C3-01~03·05~09, F-C5-2 | 세션·작업·작업 결과·동의·추천을 SQLite `records`(kind별 JSON)에 저장(#4부터, #13이 PostgreSQL 전환을 후속으로 남김). PostgreSQL은 사용자·가전·레시피·메뉴요청 DDL. 볼륨 `records:/data`. D4는 세션당 레시피 1개, 코드는 최대 2개 | **제출 전 이전 비추천**. D4에 현재 저장 구조를 "알려진 차이"로 명시하고 운영 정본 이전은 제출 후. 게스트 토큰 만료 후 이력 재접근 기대를 정할 것 | 필수(문서화), 후(이전) |
+
+## C. 제출 필수 (차단 아님)
+
+| G | 쟁점 | 관련 F | 요약 |
+|---|---|---|---|
+| G9 | v5 제외 기능이 명세에 남음: 전체 일정 재계산 | F-S1-11, F-C2-23 | v5:424·629 제외 ↔ D1·D2·D3·D6 잔존. 3.3 규칙상 삭제 추천(제거는 한부용 확인) |
+| G10 | 명세에만 있는 API 10개 | F-C2-02~09, F-C4-07·08·10·13 | appliance-candidates, 가전 삭제·상태, preference-options, me/preferences(GET·PUT·recipes), sessions/{}/videos(코드는 reference-video), final-photo, utterances. 제출 포함 여부를 하나씩 결정 |
+| G11 | 코드에만 있는 API(나머지는 G5·G17·D에 있음) + 음성 | F-C2-01·14, F-S1-23, F-C4-11 | questions·voice-intent(=utterances 분리), cooking-speech, guest-tokens, catalog/appliances. D3에 반영 |
+| G12 | 조리 사진·안전 보류 | F-C2-22·24, F-C4-12, F-S1-05 | 상세 Agent 세션은 서버가 사진을 거절하는데 화면은 촬영을 연다. `SAFETY_HOLD`·위험 신고 경로 미구현. **안전·개별 결정** |
+| G13 | 오류 코드·멱등·동의 (F-C4-14는 G3 소비자 작업으로 교차 참조) | F-C2-25·29, F-C4-14, F-S1-30 | D3 오류 표와 코드 차이, 409 사유가 앱에서 사라짐, 일부 POST 멱등 키 없음 |
+| G14 | dev 플래그 | F-C5-4·6, F-C2-29 | compose.ec2.yaml에 `AGENT_MODULE`·`TEXT_RECOGNITION_ENABLED`·`AGENT_MENU_PLANNING`·링크 플래그 없음 → 기본 fixture·503 추정. **한부용(인프라) 확인 대상** |
+| G15 | 화면 규칙 상충 | F-S1-12·17·18·19·20 | 경과 시간 표시(v5 표시 ↔ D1·D2 미표시), 재촬영 한도(2 ↔ 3), 사진 보존(7일 ↔ 처리 후 삭제), preferences 키, 가전 enum |
+| G17 | 작업 폴링·완료 요약·추천 | F-C2-13·20·26, F-C4-09·13·16, F-C1-12 | 소비자 계약(폴링 간격·한도, 완료 요약 필드, 추천 세트) 문서화 |
+
+## D. 제출 후·범위 결정
+
+- B5 로그인(F-S1 B5, F-C2-10, F-C4-06, F-C5 B5): **차단 아님**. 소셜 로그인(#114 준비 중 안내)은 범위 결정. 게스트 발급·만료·동의 복구는 제출 인증 계약으로 D3에 추가. T-C2의 "만료 게스트 허용"은 **기각**(guests.py:29–37이 만료를 거름, main.py:139–147 401).
+- F-S1-10, 14, 15, 21, 22, 24, 27, 28, 29, F-C2-11·15, F-C3-04: 문구 정리·범위 결정.
+
+## E. PR 정리 (T-C5)
+
+- #129·#130: #134(825fb0f)에 흡수. 닫기 전 두 PR head가 통합 기준(4d53d1c, 6c84613) 이후 바뀌었는지 확인. #129의 2개 파일(`test_contract.py`, `generated-planning-cooking-draft.md`)만 필요 여부 확인.
+- #74·#90: 옛 문서 PR, 담당자 판단으로 종료 또는 보관.
+
+## F. 작업 문서 정정 (main 처리, 완료)
+
+- D-001 근거 줄: D2:103 → **D2:101**, D3:261 → **API:259** (T-S1·T-C4·T-C5 공통 지적) — `decisions.md` 수정함.
+- D-001 Flutter 대상에 `frontend/assets/prototype_v7/navigation.js:226` 추가(T-C5) — 수정함.
+- `recognition-integration-contract.md`는 모노레포 `docs/contracts/`가 아니라 `docs/evidence/recognition/final/`에 있다(T-C2).
+- "김주원은 PR 없음" → 작업 명세 1장 정정함("Requested by 주원" PR 5건, T-C5).
+- D-002 최소 시간 검사 위치 `engine.py:22` → `engine.py:206`(22행은 메시지), v5 근거 399행 → 397행(로컬 사본 399), CS 대상에 231행 추가, 작업 명세 B5의 D3 327행 → 325행 — 수정함(V1·V2).

@@ -9,20 +9,20 @@
 |---|---|
 | 결정 | **중심온도 측정 단계를 명세와 코드에서 제거한다.** 온도계 측정값 없이도 조리를 진행할 수 있어야 한다 |
 | 결정일·결정자 | 2026-12-10, 한부용 |
-| 근거 | 12/10 팀 채팅에서 "가정에 온도계가 없다"는 문제 제기와 팀 의견(팀 채팅 요약 "중심온도 단계"(비공개, `private/60_chat/`)), 김아현·김민 진술(원 요청). 기획서 v5에는 중심온도 측정 요구가 없다(399행은 "사진만으로 내부 온도나 식품 안전을 확정하지 않는다"만 있음) |
+| 근거 | 12/10 팀 채팅에서 "가정에 온도계가 없다"는 문제 제기와 팀 의견(팀 채팅 요약 "중심온도 단계"(비공개, `private/60_chat/`)), 김아현·김민 진술(원 요청). 기획서 v5에는 중심온도 측정 요구가 없다(397행(로컬 사본 399행)은 "사진만으로 내부 온도나 식품 안전을 확정하지 않는다"만 있음) |
 | 경위 | 메뉴를 가라아게로 바꾼 뒤 D2·D3에 들어갔고, PR #81에서 식약처 기준 75℃·1분 규칙이 됐다. #134(12/10)는 422 오류를 해결하려고 Flutter에 측정 입력을 추가했고, 같은 날 김아현은 로컬에서 입력창을 제거했다 |
-| 유지하는 원칙 | 앱은 사진만으로 속까지 익었는지 확정하지 않는다(v5 399행). 익힘 확인은 사용자가 하고, 단계 진행도 사용자가 결정한다(김민 정리) |
+| 유지하는 원칙 | 앱은 사진만으로 속까지 익었는지 확정하지 않는다(v5 397행(Notion 최종본 기준, 로컬 사본은 399행)). 익힘 확인은 사용자가 하고, 단계 진행도 사용자가 결정한다(김민 정리) |
 | 후속 결정 | D-002에서 결정됨 |
 
 ### 명세 반영 대상
 
 | 문서 | 위치 | 할 일 |
 |---|---|---|
-| D2 화면 설계서 | 103행 "가라아게 안전 확인" | 측정 입력 제거, 사용자 확인으로 변경 |
-| D3 API Contract | 261행 "중심 온도 기준 … `verified: true`" | 삭제 |
+| D2 화면 설계서 | 101행(Notion 원본 103행) "가라아게 안전 확인" | 측정 입력 제거, 사용자 확인으로 변경 |
+| D3 API Contract | 259행(Notion 원본 261행) "중심 온도 기준 … `verified: true`" | 삭제 |
 | D3 계약의 `EVT-13` 관련 정의 | (조사에서 위치 확인) | 측정 검증 이벤트 제거 또는 사용자 확인으로 변경 |
 | D6 테스트·검증 | `TC-19` 가라아게 필수 안전 확인(v0.3 추가) | 측정 없는 확인으로 수정 |
-| 모노레포 `docs/contracts/cooking-session-contract.md` | 219·221·239행 | 측정 확인 계약 제거 |
+| 모노레포 `docs/contracts/cooking-session-contract.md` | 219·221·231·239행 | 측정 확인 계약 제거 |
 
 ### 담당자별 코드 작업 (`origin/main` 00583c3 기준, 코드는 담당자가 수정)
 
@@ -31,7 +31,7 @@
 | Agent Cooking | `backend/agent/cooking/engine.py`, `schemas.py`(`CORE_TEMPERATURE`, `FOOD_THERMOMETER`), `validator.py`, `backend/playground/cooking_panel.py`, `backend/agent/tests/test_cooking_generated_policy.py` | 한부용(Cooking 예외) |
 | Agent Planning·Recommendation | `backend/agent/planning/autogen.py`, `backend/agent/recommendation/engine.py`, `policy.json`, `backend/agent/tests/test_autogen.py` | 확인 필요(안지성 추정) |
 | Backend | `backend/app/schemas/contracts.py`, `backend/app/services/agent_cooking.py`, `backend/tests/test_agent_cooking.py` | 김민 |
-| Flutter | `frontend/lib/plan/cooking_plan_api.dart`, `frontend/lib/prototype/prototype_flow.dart`, `frontend/test/agent_cooking_flow_test.dart`, `frontend/test/cooking_plan_api_test.dart` | 김아현(로컬 제거분 push) |
+| Flutter | `frontend/lib/plan/cooking_plan_api.dart`, `frontend/lib/prototype/prototype_flow.dart`, `frontend/assets/prototype_v7/navigation.js`(226행 측정 전송, T-C5), `frontend/test/agent_cooking_flow_test.dart`, `frontend/test/cooking_plan_api_test.dart` | 김아현(로컬 제거분 push) |
 
 - 파일 목록은 `CORE_TEMPERATURE|FOOD_THERMOMETER|SAFETY_MEASUREMENT|measurement_required|minimum_c` 키워드 검색 결과다. 정확한 수정 범위는 조사(T-C1·C2·C4)에서 확정한다.
 - 순서: 생산자(Agent·Backend)가 측정 없이 완료를 허용 → 소비자(Flutter) 입력 제거 → 측정 필드 정리(작업 명세 8장 2번).
@@ -40,13 +40,13 @@
 
 | 항목 | 내용 |
 |---|---|
-| 결정 | 가라아게 익힘 단계를 측정 확인(`CORE_MEASUREMENT_REQUIRED` → `MEASUREMENT`)에서 **기존 사용자 안전 확인**(`SAFETY_CONFIRMATION` 확인 대화상자)으로 바꾼다. 문구 예: "닭고기 속까지 익었는지 확인하세요". **서버 시각 기준 안전 최소 시간 검사(`SAFETY_MINIMUM_UNMET`)는 유지**한다. 사진은 보조 안내로만 쓰고 익음을 확정하지 않는다(v5 399행) |
+| 결정 | 가라아게 익힘 단계를 측정 확인(`CORE_MEASUREMENT_REQUIRED` → `MEASUREMENT`)에서 **기존 사용자 안전 확인**(`SAFETY_CONFIRMATION` 확인 대화상자)으로 바꾼다. 문구 예: "닭고기 속까지 익었는지 확인하세요". **서버 시각 기준 안전 최소 시간 검사(`SAFETY_MINIMUM_UNMET`)는 유지**한다. 사진은 보조 안내로만 쓰고 익음을 확정하지 않는다(v5 397행(Notion 최종본 기준, 로컬 사본은 399행)) |
 | 결정일·결정자 | 2026-12-10, 한부용 |
-| 근거 | 새 기능 없이 이미 있는 경로를 쓴다. 위생 확인 단계가 같은 방식으로 동작 중이다: Agent `validator.py:41`(`HYGIENE_CONFIRMED`→`SAFETY_REQUIRED`), Backend `agent_cooking.py:115-116·180`(`SAFETY_CONFIRMATION`, 미확인 시 `SAFETY_CONFIRMATION_REQUIRED`), Flutter `cooking_plan_api.dart:447`, `prototype_flow.dart:1208-1217`. 최소 시간 검사는 `engine.py:22` |
-| 확인 필요 | 안전 최소 시간 검사가 가라아게 단계에 실제로 걸려 있는지와 기준값(조사 T-C1) |
+| 근거 | 새 기능 없이 이미 있는 경로를 쓴다. 위생 확인 단계가 같은 방식으로 동작 중이다: Agent `validator.py:41`(`HYGIENE_CONFIRMED`→`SAFETY_REQUIRED`), Backend `agent_cooking.py:115-116·180`(`SAFETY_CONFIRMATION`, 미확인 시 `SAFETY_CONFIRMATION_REQUIRED`), Flutter `cooking_plan_api.dart:447`, `prototype_flow.dart:1208-1217`. 최소 시간 검사는 `engine.py:206`(메시지 문구는 22행) |
+| 확인 결과(T-C1, main 검증) | **걸려 있지 않다.** 자동 생성 정책은 모든 단계의 `min_elapsed_sec`를 0으로 둔다(`backend/agent/planning/autogen.py:415`). 육류 75℃·60초(`safety_rules.json:7`)는 측정 유지 시간이라 서버 경과 시간으로 옮길 근거가 없다. → **최소 시간 값과 기산 이벤트를 새로 결정해야 한다(안전·개별 결정, findings G3)** |
 
 ### 명세 반영
-- D-001의 반영 대상 문서에서 측정 확인 대신 "사용자 안전 확인 + 안전 최소 시간"으로 쓴다(D2 103행, D3 `EVT-13`·261행, D6 `TC-19`, `cooking-session-contract.md`).
+- D-001의 반영 대상 문서에서 측정 확인 대신 "사용자 안전 확인 + 안전 최소 시간"으로 쓴다(D2 101행, D3 `EVT-13`·259행 및 T-S1 보완절의 추가 위치, D6 `TC-19`, `cooking-session-contract.md`).
 
 ### 담당자별 코드 작업 (D-001 표에 더해)
 | 영역 | 할 일 | 담당 |
