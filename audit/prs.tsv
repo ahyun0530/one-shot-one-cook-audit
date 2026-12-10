@@ -1,0 +1,141 @@
+144	HBy-cloud	MERGED	2026-12-10	1	docs: add teams failure notify workflow to readme
+143	Ahnjiseong	MERGED	2026-12-10	6	docs(recognition): 연동 계약서 추가와 최종 보고서 정정
+142	Ahnjiseong	MERGED	2026-12-10	7	docs(recognition): 최종 성능 보고서·서비스 연동 상태·인수인계
+141	HBy-cloud	MERGED	2026-12-10	1	ci: post teams card only for push failures from this repo
+140	HBy-cloud	MERGED	2026-12-10	1	ci: notify teams chat when main ci or web-deploy fails
+139	alsdldhkdwk3-commits	MERGED	2026-12-10	3	fix(planning): 검수된 재료 수량 우선 적용
+138	Ahnjiseong	MERGED	2026-12-10	20	feat(recognition): DB 미등록 특정 메뉴의 웹 레시피 자동 확보와 Streamlit 연동
+137	alsdldhkdwk3-commits	MERGED	2026-12-10	3	fix(planning): 가라아게 계획의 원본 근거 검증 재시도 개선
+136	HBy-cloud	MERGED	2026-12-10	1	chore: enable agent cooking on dev
+135	ahyun0530	MERGED	2026-12-10	6	feat: 맞춤 조리 계획 결과와 시작 흐름 정리
+134	Ahnjiseong	MERGED	2026-12-10	38	feat: PR #129·#130 통합 — Agent 조리 실행·영상 링크·문장 입력·원본 인분
+133	ahyun0530	MERGED	2026-12-10	3	fix: 재료 선택을 한 줄 목록으로 정리
+132	ahyun0530	MERGED	2026-12-10	3	feat: 재료 목록에서 메인 재료를 별로 선택
+131	ahyun0530	MERGED	2026-12-10	1	fix: 맞춤 계획 미리보기와 음식 사진 입력 개선
+130	Ahnjiseong	OPEN	-	27	feat: Agent 조리 실행·공유 영상 링크 인식·Flutter 안전 확인 연결
+129	Ahnjiseong	OPEN	-	25	feat: READY 자동 생성 조리 계획을 Backend 검증 후 조리 세션으로 실행
+128	ahyun0530	MERGED	2026-12-10	8	feat: 가전 등록과 맞춤 조리 계획 연동
+127	alsdldhkdwk3-commits	MERGED	2026-12-10	7	feat(backend): 사용자 가전 모델 등록과 조회 추가
+126	HBy-cloud	MERGED	2026-12-09	4	feat: enable detailed planning agent on dev
+125	ahyun0530	MERGED	2026-12-09	6	feat: 맞춤 조리 계획 미리보기 연동
+124	HBy-cloud	MERGED	2026-12-09	1	ci: protect backend dockerignore with codeowners
+123	HBy-cloud	MERGED	2026-12-09	1	docs: add web deploy and security badges
+122	alsdldhkdwk3-commits	MERGED	2026-12-09	10	feat(backend): 상세 레시피 자동 정제 연동
+121	HBy-cloud	MERGED	2026-12-09	1	ci: split web build from the OIDC publish job
+120	HBy-cloud	MERGED	2026-12-09	1	ci: decide ECR publish against the latest pushed image
+119	Ahnjiseong	MERGED	2026-12-10	83	feat(recognition): Recognition Graph 추천·문장 조건·재료 정규화·Vision/영상 분기와 최종 평가
+118	ahyun0530	MERGED	2026-12-09	5	fix: 손동작 카메라 미리보기 위치와 크기 조정
+117	Ahnjiseong	MERGED	2026-12-09	21	feat(agent): prepare unified recommendation policy and review data tools
+116	HBy-cloud	MERGED	2026-12-09	1	ci: add backend lint and dependency audit
+115	ahyun0530	MERGED	2026-12-09	3	fix: 화면 상단 여백과 메인 메뉴 문구 개선
+114	ahyun0530	MERGED	2026-12-09	4	feat: 간편 로그인 화면 추가
+113	ahyun0530	MERGED	2026-12-09	1	fix: 추천 유튜브 영상 썸네일 표시
+112	ahyun0530	MERGED	2026-12-09	5	feat: 조리 튜토리얼과 메뉴 추천 화면 개선
+111	HBy-cloud	MERGED	2026-12-09	1	docs: restructure README with architecture, integration status and de…
+110	ahyun0530	MERGED	2026-12-09	7	feat: 손동작 조리 단계 제어와 화면 개선
+109	ahyun0530	MERGED	2026-12-08	6	Feat/dish photo recipe groups
+108	ahyun0530	MERGED	2026-12-08	6	fix: 조리 촬영 카메라 선택과 사진 판정 화면 개선
+107	alsdldhkdwk3-commits	MERGED	2026-12-08	29	fix(backend): 사진 인식과 조리 질문을 OpenAI로 전환
+105	ahyun0530	MERGED	2026-12-08	3	feat: 기준 레시피 조리 중 사진 확인 연결
+104	alsdldhkdwk3-commits	MERGED	2026-12-08	4	feat(backend): 기준 레시피 조리 중 사진 확인 지원 (FR-VIS-02)
+103	HBy-cloud	MERGED	2026-12-08	1	chore: send api and worker logs to CloudWatch Logs
+102	ahyun0530	MERGED	2026-12-08	10	feat: 원쿡 호출어와 음성 듣기 화면 추가
+100	ahyun0530	MERGED	2026-12-08	3	feat: 진행 중인 조리 이어하기와 새로 하기 추가
+99	ahyun0530	MERGED	2026-12-08	8	feat: 조리 음성 의도 분류 및 단계 질문 연동
+98	alsdldhkdwk3-commits	MERGED	2026-12-08	4	feat(backend): 조리 음성 문장의 의도 분류 추가
+97	HBy-cloud	MERGED	2026-12-08	2	fix: return safety guidance even after the cooking session ends
+96	alsdldhkdwk3-commits	MERGED	2026-12-08	4	feat(backend): 조리 단계 질문 조회 API 추가
+95	ahyun0530	MERGED	2026-12-08	9	feat: 조리 음성 명령과 이어 하기 개선
+94	HBy-cloud	MERGED	2026-12-08	1	fix: pass DATABASE_URL to the worker for recipe planning
+93	HBy-cloud	MERGED	2026-12-08	1	chore: raise dev guest limit to 20 for retesting
+92	alsdldhkdwk3-commits	MERGED	2026-12-08	3	fix: 참고 영상 검색 실패 시 YouTube 대체 경로 복구 (FR-PLAN-06)
+91	HBy-cloud	MERGED	2026-12-08	1	docs: record cooking PR and CI results in improvement report
+90	Ahnjiseong	OPEN	-	3	docs: add integrated Recognition·Planning final performance report
+89	Ahnjiseong	MERGED	2026-12-08	9	feat: diagnose and relax reference video filters, split passive rests
+88	Ahnjiseong	MERGED	2026-12-08	10	feat: plan multiple menus as one parallel cooking schedule
+87	HBy-cloud	MERGED	2026-12-08	3	feat: guide users when appliance settings fail or stop
+86	HBy-cloud	MERGED	2026-12-08	5	feat: answer cooking questions without changing session state
+85	HBy-cloud	MERGED	2026-12-08	12	feat: add local-only photo guidance for steps without checkpoints
+84	HBy-cloud	MERGED	2026-12-08	3	fix: add user-facing messages for cooking start and accepted events
+83	Ahnjiseong	MERGED	2026-12-08	12	feat: 공식 매뉴얼 근거 가전 설정 안내 (인덕션 단계·오븐 온도, Mock 전송)
+82	Ahnjiseong	MERGED	2026-12-08	15	feat: plan unregistered menus from verified external recipes
+81	Ahnjiseong	MERGED	2026-12-08	22	feat: generate validated cooking plans from source recipes
+80	ahyun0530	MERGED	2026-12-08	11	feat: 조리 시연 UI와 로딩 안내 개선
+79	alsdldhkdwk3-commits	MERGED	2026-12-08	20	fix: 게스트 사진 추천부터 조리 이력까지 연결 (FR-IN-03, FR-IN-05)
+78	HBy-cloud	MERGED	2026-12-08	1	chore: open dev guest issuance for video testing
+77	Ahnjiseong	MERGED	2026-12-07	18	feat: improve menu search ranking and ingredient-based recommendations
+76	alsdldhkdwk3-commits	MERGED	2026-12-07	9	feat(backend): 메뉴별 유튜브 참고 영상 조회 추가 (FR-PLAN-06)
+75	ahyun0530	MERGED	2026-12-07	13	feat: 조리 참고 영상 재생 및 기준 레시피 화면 개선
+74	Ahnjiseong	OPEN	-	3	docs: Agent 통합 테스트 및 기획 의도 검증 보고
+72	ahyun0530	MERGED	2026-12-07	22	feat: 기준 레시피 추천 및 Gemini 조리 안내 연결
+71	HBy-cloud	MERGED	2026-12-07	1	chore: exclude env files from backend docker context
+70	Ahnjiseong	MERGED	2026-12-07	12	fix: resolve agent catalog lookup failure and improve diagnostics
+69	HBy-cloud	MERGED	2026-12-07	1	docs: align pr approval rule with ruleset
+68	ahyun0530	MERGED	2026-12-07	39	Feat/prototype v7 UI
+67	Ahnjiseong	MERGED	2026-12-07	19	feat: agent final integration, vision improvement, and handoff contracts
+66	Ahnjiseong	MERGED	2026-12-07	16	chore: ready recipe and appliance review candidates
+65	HBy-cloud	MERGED	2026-12-07	1	chore: close guest token issuance after dev photo test
+64	Ahnjiseong	MERGED	2026-12-07	12	feat: Cooking reference video playback and playground integration
+63	Ahnjiseong	MERGED	2026-12-07	8	feat: Gemini video understanding and recipe step mapping
+62	ahyun0530	MERGED	2026-12-07	3	feat: 조리 단계 진행 및 완료 연결
+61	Ahnjiseong	MERGED	2026-12-07	6	feat: YouTube reference video search and ranking
+60	HBy-cloud	MERGED	2026-12-07	1	chore: open guest token issuance for dev photo test
+59	ahyun0530	MERGED	2026-12-05	1	fix: 웹 음성 인식 종료 처리 개선
+58	HBy-cloud	MERGED	2026-12-05	1	chore: restart backend containers automatically after EC2 restart
+57	Ahnjiseong	MERGED	2026-12-05	17	feat: Cooking P0 vision check and retake workflow
+56	Ahnjiseong	MERGED	2026-12-05	21	feat: cooking vision check contract and decision rules
+55	Ahnjiseong	MERGED	2026-12-05	22	feat: Cooking P0 session progression engine
+54	ahyun0530	MERGED	2026-12-05	1	fix: 음성 인식 실패 원인을 화면에 표시
+53	ahyun0530	MERGED	2026-12-05	1	fix: 마이크 오류 수정:웹 음성 인식 언어를 한국어로 지정
+52	ahyun0530	MERGED	2026-12-05	3	feat: 조리 시작 및 현재 단계 표시
+51	alsdldhkdwk3-commits	MERGED	2026-12-05	13	feat: 재료 사진 인식과 재촬영 안내 연결 (FR-IN-03, FR-IN-05)
+50	HBy-cloud	CLOSED	-	1	test: deliberately failing test to verify merge blocking (E2E-03)
+49	Ahnjiseong	MERGED	2026-12-05	25	feat: cooking session contract and mock entrypoint
+48	ahyun0530	MERGED	2026-12-05	4	feat: 조리 계획 생성 및 결과 화면 연결
+47	HBy-cloud	MERGED	2026-12-05	1	test: code owner check B (owned file)
+46	HBy-cloud	MERGED	2026-12-05	1	test: code owner check A (normal file)
+45	HBy-cloud	MERGED	2026-12-05	1	ci:require owner review for CI and server config files
+44	ahyun0530	MERGED	2026-12-05	3	feat: 추천 메뉴 선택과 인원 및 취향 설정 추가
+43	Ahnjiseong	MERGED	2026-12-05	32	feat: Menu Recognition R1/R2 and Planning Integration
+42	ahyun0530	MERGED	2026-12-05	6	feat: Android 게스트 인증과 사진 처리 동의 연결
+41	Ahnjiseong	MERGED	2026-12-05	14	feat: ingredient recognition contract and mock entrypoint
+40	HBy-cloud	MERGED	2026-12-05	1	test: merge queue check B
+39	HBy-cloud	MERGED	2026-12-05	1	test: merge queue check A
+38	HBy-cloud	MERGED	2026-12-05	1	ci: run CI on merge_group events for the merge queue
+37	ahyun0530	MERGED	2026-12-05	2	feat: 인식한 재료 수정 및 메뉴 추천 연결
+36	HBy-cloud	MERGED	2026-12-05	1	ci: build a release APK artifact on frontend merges
+35	alsdldhkdwk3-commits	MERGED	2026-12-05	11	feat(backend): 조리 계획 미리보기와 제한 사유 조회 추가 (FR-PLAN-07)
+34	ahyun0530	MERGED	2026-12-05	5	feat: 재료 사진 분석 및 인식 결과 표시
+33	Ahnjiseong	MERGED	2026-12-05	23	docs: consolidate planning documentation and backend integration guide
+32	Ahnjiseong	MERGED	2026-12-04	36	feat: Planning Phase 3 — LLM Recipe Parsing and Web Evidence
+31	Ahnjiseong	MERGED	2026-12-04	29	feat: Planning Phase 2 — Appliance Mapping and Numeric Settings
+30	Ahnjiseong	MERGED	2026-12-04	31	feat: Planning Graph Phase 1 and Streamlit Playground
+29	HBy-cloud	MERGED	2026-12-04	1	ci: run smoke tests with EC2 compose override
+28	ahyun0530	MERGED	2026-12-04	5	feat: 공유한 유튜브 링크 분석 및 메뉴 후보 표시
+27	alsdldhkdwk3-commits	MERGED	2026-12-04	7	feat(backend): 시연용 체험자 토큰 발급 추가 (NFR-18)
+26	ahyun0530	MERGED	2026-12-04	2	feat: 웹과 APK의 API 주소 설정 분리
+25	ahyun0530	MERGED	2026-12-04	4	feat: Flutter 웹에서 공유받은 유튜브 링크 표시
+24	HBy-cloud	MERGED	2026-12-04	1	ci: check Flutter analyze, test and web build on every PR
+23	HBy-cloud	MERGED	2026-12-04	1	ci: skip ECR push when a main commit does not touch the backend
+22	HBy-cloud	MERGED	2026-12-04	1	ci: deploy Flutter web build to S3 and CloudFront
+21	HBy-cloud	MERGED	2026-12-04	1	ci: rotate EC2 container logs (10m x 3 per container)
+20	HBy-cloud	MERGED	2026-12-04	2	ci: pin GitHub Actions to full commit SHAs
+19	HBy-cloud	MERGED	2026-12-04	1	ci: deploy the exact image tested in backend-test
+18	ahyun0530	MERGED	2026-12-04	8	chore: Flutter 웹 플랫폼 추가
+17	ahyun0530	MERGED	2026-12-03	4	feat: 조리 상태 확인 촬영 화면 연결
+16	HBy-cloud	MERGED	2026-12-03	1	ci: serialize main runs so ECR images follow merge order
+15	Ahnjiseong	MERGED	2026-12-03	0	test: verify GitHub App automation
+14	Ahnjiseong	MERGED	2026-12-03	1	ci: use GitHub App token for automatic merging
+13	alsdldhkdwk3-commits	MERGED	2026-12-03	28	feat: 백엔드 연동 안정화 및 D4 초기 마이그레이션
+12	HBy-cloud	MERGED	2026-12-03	1	ci: switch auto-merge trigger to pull_request
+11	alsdldhkdwk3-commits	MERGED	2026-12-03	6	feat: EC2 Compose 및 배포 준비 상태 검사 추가
+10	ahyun0530	MERGED	2026-12-03	31	feat: Flutter 조리 단계 음성 명령과 Gemini 안내 재생 추가
+9	HBy-cloud	MERGED	2026-12-02	1	ci: allow manual ECR push from main
+8	HBy-cloud	MERGED	2026-12-02	1	ci: push tested backend image to ECR on main
+7	alsdldhkdwk3-commits	MERGED	2026-12-02	5	fix: 백엔드 APP_ENV 및 테스트 토큰 주입
+6	HBy-cloud	MERGED	2026-12-02	1	ci: share CI test tokens across contract and smoke tests
+5	HBy-cloud	MERGED	2026-12-02	1	ci: add backend build, contract and smoke tests
+4	alsdldhkdwk3-commits	MERGED	2026-12-02	28	feat: add FastAPI backend with Redis and Celery
+3	HBy-cloud	MERGED	2026-12-02	1	chore: set backend port to 8080
+2	Ahnjiseong	CLOSED	-	1	test: verify CI failure blocks merge
+1	Ahnjiseong	MERGED	2026-12-02	1	test: verify auto merge workflow

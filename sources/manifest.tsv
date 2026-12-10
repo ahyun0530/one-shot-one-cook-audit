@@ -1,0 +1,91 @@
+tier	clean_path	notion_id	original_name	body_version	body_date	bytes
+request	원요청_snapshot_20261210-2318.md	-	긴급 개발 정합성 전수조사 및 수정.md (live original at project root)	-	-	4183
+plan	10_plan/원샷원쿡_기획서_v5_local.md	-	원샷원쿡_기획서_v5.md	V5	2026-12-10	23399
+plan	10_plan/기획_V5_원샷원쿡_(최종본).md	43219a85a51f806bb728f85763a1e07b	기획 V5 원샷원쿡 (최종본) 43219a85a51f806bb728f85763a1e07b.md	V5	2026.12.10	23074
+plan	10_plan/원샷원쿡_—_AI_Agent_기획서.md	91019a85a51f83f39f5a81a000ea181f	원샷원쿡 — AI Agent 기획서 91019a85a51f83f39f5a81a000ea181f.md	v4	2026.12.01	11125
+plan	10_plan/최종_확정_기획.md	42419a85a51f8082bf2fee8ee5e5b764	최종 확정 기획 42419a85a51f8082bf2fee8ee5e5b764.md	V1	-	1882
+plan	10_plan/폼보드_내용_V1.md	43019a85a51f80c681bfcff141988da7	폼보드 내용 V1 43019a85a51f80c681bfcff141988da7.md	V1	2026-12-08	10890
+plan	10_plan/폼보드_내용_V2.md	43119a85a51f8019b971f1a06082d3d8	폼보드 내용 V2 43119a85a51f8019b971f1a06082d3d8.md	V2	2026-12-09	5455
+plan	10_plan/폼보드_내용_V3.md	43119a85a51f80ee80dcf8bdeaef5823	폼보드 내용 V3 43119a85a51f80ee80dcf8bdeaef5823.md	V3	-	7294
+plan	10_plan/폼보드_내용_v4.md	43219a85a51f802e8b9dea7916f66bdb	폼보드 내용 v4 43219a85a51f802e8b9dea7916f66bdb.md	v4	-	7324
+plan	10_plan/원샷원쿡_기능명세.md	-	원샷원쿡_기능명세.md	-	-	2596
+spec	20_spec/1203_01_23기준_최신화_꼭_보세요.md	42919a85a51f804b9c8cfc4cb88a488c	1203 01 23기준 최신화 꼭 보세요 42919a85a51f804b9c8cfc4cb88a488c.md	v1	-	1980
+spec	20_spec/AGENT_-_Contract.md	42a19a85a51f803caf13feba87dda875	AGENT - Contract 42a19a85a51f803caf13feba87dda875.md	v1.1	-	5130
+spec	20_spec/API_-_Contract.md	42a19a85a51f80678c69ceda305e0d60	API - Contract 42a19a85a51f80678c69ceda305e0d60.md	v1.1	2026-12-02	34721
+spec	20_spec/D1_요구사항_명세서.md	42a19a85a51f8047ba76e4ce001c580e	D1 요구사항 명세서 42a19a85a51f8047ba76e4ce001c580e.md	-	-	487
+spec	20_spec/D1_요구사항_명세서(수정_이전_원본).md	42919a85a51f8071ba3bc4b441e1eab5	D1 요구사항 명세서(수정 이전 원본) 42919a85a51f8071ba3bc4b441e1eab5.md	-	-	22753
+spec	20_spec/D1_요구사항_명세서(최종_확정_개발본).md	42a19a85a51f80b7b11aee4af51660bf	D1 요구사항 명세서(최종 확정 개발본) 42a19a85a51f80b7b11aee4af51660bf.md	v4	-	21262
+spec	20_spec/D2_화면_설계서(D1_v4·D3_v1_1_반영_완료).md	42919a85a51f80f6a216e4da00b6f40b	D2 화면 설계서(D1 v4·D3 v1 1 반영 완료) 42919a85a51f80f6a216e4da00b6f40b.md	v4	-	15689
+spec	20_spec/D3_인터페이스_명세서.md	42a19a85a51f8086b931fe7058c9417b	D3 인터페이스 명세서 42a19a85a51f8086b931fe7058c9417b.md	-	-	250
+spec	20_spec/D4_DB_모델링_설계서.md	42a19a85a51f803b87a8eb3efdb75e7c	D4 DB 모델링 설계서 42a19a85a51f803b87a8eb3efdb75e7c.md	v1.2	2026.12.02	33177
+spec	20_spec/D5_Agent_기능_명세.md	42b19a85a51f80788179d74596e99bbe	D5 Agent 기능 명세 42b19a85a51f80788179d74596e99bbe.md	v2.3	2026-12-03	39374
+spec	20_spec/D6_테스트_검증_명세서_v0_3.md	2ec19a85a51f829d835101e8ad3974d0	D6_테스트_검증_명세서_v0 3 2ec19a85a51f829d835101e8ad3974d0.md	v0.3	12/2	33380
+spec	20_spec/D6_테스트_검증_명세서v1-_이전.md	b6f19a85a51f82afaba5815fd067b9a5	D6_테스트_검증_명세서v1- 이전 b6f19a85a51f82afaba5815fd067b9a5.md	v1	2026.12.01	18720
+spec	20_spec/D6_테스트_검증_명세서v2.md	8a419a85a51f83d285d48123875d0368	D6_테스트_검증_명세서v2 8a419a85a51f83d285d48123875d0368.md	v2	2026.12.01	23152
+spec	20_spec/Validation.md	42a19a85a51f80e694faef18a36a3d67	Validation 42a19a85a51f80e694faef18a36a3d67.md	v1.1	12/3	5892
+spec	20_spec/개발_명세서.md	42919a85a51f80fd96e7fa6c191fba17	개발 명세서 42919a85a51f80fd96e7fa6c191fba17.md	v4	-	1831
+spec	20_spec/개발_문서_목록.md	42919a85a51f8077930bc1de9d7633bf	개발 문서 목록 42919a85a51f8077930bc1de9d7633bf.md	-	12/2	7386
+spec	20_spec/개발_환경_정리_필독.md	42419a85a51f80dc8619c2c1f0025db2	개발 환경 정리 필독 42419a85a51f80dc8619c2c1f0025db2.md	-	-	405
+spec	20_spec/개발전_필독_v2.md	42a19a85a51f81c28edbd149da50094a	개발전_필독_v2 42a19a85a51f81c28edbd149da50094a.md	v2	12/1	9154
+context	30_context/AJS_기능_정리.md	42619a85a51f803a826bc85acb9e59c7	AJS 기능 정리 42619a85a51f803a826bc85acb9e59c7.md	-	-	2382
+context	30_context/Android_실기기_테스트_체크리스트.md	42d19a85a51f80eda1d6ef7e56fdc400	Android 실기기 테스트 체크리스트 42d19a85a51f80eda1d6ef7e56fdc400.md	-	-	3898
+context	30_context/LangGraph.md	42719a85a51f8081891fff5be39d55e3	LangGraph 42719a85a51f8081891fff5be39d55e3.md	v1.1	2026-11-30	9438
+context	30_context/OCR.md	41e19a85a51f80479804cd2ad5ad6322	OCR 41e19a85a51f80479804cd2ad5ad6322.md	v5	-	1382
+context	30_context/README_초안.md	42919a85a51f8135b877fa45792ae0da	README_초안 42919a85a51f8135b877fa45792ae0da.md	v0.1	2026.12.01	7103
+context	30_context/ajs_요구사항_명세서.md	42919a85a51f80348365f9f261765264	ajs 요구사항 명세서 42919a85a51f80348365f9f261765264.md	v1.0	2026.12.01	61155
+context	30_context/가전_데이터.md	42b19a85a51f8087b08adfa0823eed68	가전 데이터 42b19a85a51f8087b08adfa0823eed68.md	-	-	110
+context	30_context/기능_구현_정리.md	42619a85a51f804abbb1ff899d1136f5	기능 구현 정리 42619a85a51f804abbb1ff899d1136f5.md	-	-	342
+context	30_context/레시피_데이터.md	42719a85a51f805fa066f1834f99365f	레시피 데이터 42719a85a51f805fa066f1834f99365f.md	-	-	7970
+context	30_context/레시피_데이터_42b19a.md	42b19a85a51f80cd9f31df4c0f8ad392	레시피 데이터 42b19a85a51f80cd9f31df4c0f8ad392.md	-	-	95
+context	30_context/오븐_회의_결과.md	42119a85a51f8033b0e9c90b52236b36	오븐 회의 결과 42119a85a51f8033b0e9c90b52236b36.md	-	-	189
+context	30_context/웹_서칭_API.md	41f19a85a51f8030a388e8415517df67	웹 서칭 API 41f19a85a51f8030a388e8415517df67.md	-	-	16
+context	30_context/조리_AI_Agent_기획_V1.md	42519a85a51f80c78d01f8b0f9249bed	조리 AI Agent 기획 V1 42519a85a51f80c78d01f8b0f9249bed.md	V1	-	34644
+context	30_context/조리_AI_Agent_기획_V2.md	42519a85a51f805490d1e01c87815da5	조리 AI Agent 기획 V2 42519a85a51f805490d1e01c87815da5.md	V2	-	2317
+context	30_context/조리_AI_Agent_기획_V3.md	42619a85a51f80d5a791d2f4d3f8a548	조리 AI Agent 기획 V3 42619a85a51f80d5a791d2f4d3f8a548.md	V3	-	30121
+context	30_context/조리_AI_Agent_기획_V4.md	42819a85a51f806381daf7ee710b5014	조리 AI Agent 기획 V4 42819a85a51f806381daf7ee710b5014.md	V4	-	14943
+context	30_context/조리_에이전트_핵심_기능_정의.md	41e19a85a51f8086a6b6da9d23e1f358	조리 에이전트 핵심 기능 정의 41e19a85a51f8086a6b6da9d23e1f358.md	-	-	14711
+context	30_context/테스트_케이스.md	42f19a85a51f80c69794d31e61b65a1b	테스트 케이스 42f19a85a51f80c69794d31e61b65a1b.md	-	12/7	5505
+context	30_context/화면_설계서(김주원).md	42919a85a51f80f995cafc16edd30f69	화면 설계서(김주원) 42919a85a51f80f995cafc16edd30f69.md	v4	-	6551
+context	30_context/흐름.md	42819a85a51f80acb141d2991ac4d0b4	흐름 42819a85a51f80acb141d2991ac4d0b4.md	-	-	2489
+personal	private/40_personal_meetings/hby.md	42719a85a51f801dac44f8ec9cbd0ff4	hby 42719a85a51f801dac44f8ec9cbd0ff4.md	-	-	807
+personal	private/40_personal_meetings/hby_42919a.md	42919a85a51f80bd8dc5d9e523b00864	hby 42919a85a51f80bd8dc5d9e523b00864.md	-	-	7968
+personal	private/40_personal_meetings/kah.md	42819a85a51f809092c2e2db70d8b745	kah 42819a85a51f809092c2e2db70d8b745.md	-	-	8807
+personal	private/40_personal_meetings/kah_42919a.md	42919a85a51f8040ad1fdb36e4bb8b10	kah 42919a85a51f8040ad1fdb36e4bb8b10.md	v24.21.0	-	2302
+personal	private/40_personal_meetings/kjw.md	42819a85a51f80d7b5bacef614fef405	kjw 42819a85a51f80d7b5bacef614fef405.md	-	-	12993
+personal	private/40_personal_meetings/km.md	42819a85a51f806991a6c5172bcc13a3	km 42819a85a51f806991a6c5172bcc13a3.md	v3	-	13960
+personal	private/40_personal_meetings/km_42919a.md	42919a85a51f805397e0dc1748a3605d	km 42919a85a51f805397e0dc1748a3605d.md	v24.21.0	-	2908
+personal	private/40_personal_meetings/강건_주절주절.md	42319a85a51f801bb749c7ccf896cbd5	강건 주절주절 42319a85a51f801bb749c7ccf896cbd5.md	-	-	1079
+personal	private/40_personal_meetings/금요일_회의록.md	41619a85a51f80ca8f27f9ca269cfc8d	금요일 회의록 41619a85a51f80ca8f27f9ca269cfc8d.md	-	-	346
+personal	private/40_personal_meetings/김민.md	41d19a85a51f80e8bcc0cef49a124727	김민 41d19a85a51f80e8bcc0cef49a124727.md	-	-	639
+personal	private/40_personal_meetings/김민,_김아현.md	42319a85a51f802ea14ffef855594d39	김민, 김아현 42319a85a51f802ea14ffef855594d39.md	-	-	1472
+personal	private/40_personal_meetings/김민과_김아현의_주절주절.md	42219a85a51f802e8f49e7e87761928c	김민과 김아현의 주절주절 42219a85a51f802e8f49e7e87761928c.md	-	-	2341
+personal	private/40_personal_meetings/김아현.md	41a19a85a51f80a8b74cc5b91b6e0d5c	김아현 41a19a85a51f80a8b74cc5b91b6e0d5c.md	-	-	367
+personal	private/40_personal_meetings/김아현_41d19a.md	41d19a85a51f802bafc9e569f0b03ff1	김아현 41d19a85a51f802bafc9e569f0b03ff1.md	-	-	831
+personal	private/40_personal_meetings/김아현_41d19a.md	41d19a85a51f806088bbd40bea91b3a6	김아현 41d19a85a51f806088bbd40bea91b3a6.md	-	-	2222
+personal	private/40_personal_meetings/김아현의_이거_어때요_!_!_1.md	42219a85a51f80b89491ed2cb947a7eb	김아현의 이거 어때요 ! ! 1 42219a85a51f80b89491ed2cb947a7eb.md	-	-	14027
+personal	private/40_personal_meetings/김주원.md	41d19a85a51f8092bf62fcee6194f669	김주원 41d19a85a51f8092bf62fcee6194f669.md	-	-	3569
+personal	private/40_personal_meetings/김주원_주절주절.md	42219a85a51f8055b528d6ff6345d6c2	김주원 주절주절 42219a85a51f8055b528d6ff6345d6c2.md	-	-	15731
+personal	private/40_personal_meetings/모두_필독.md	42819a85a51f800da570eacb43e3f764	모두 필독 42819a85a51f800da570eacb43e3f764.md	-	-	8007
+personal	private/40_personal_meetings/민.md	42819a85a51f806498f1e69da25c290e	민 42819a85a51f806498f1e69da25c290e.md	-	-	260
+personal	private/40_personal_meetings/안지성.md	41d19a85a51f801e871af971c52869e4	안지성 41d19a85a51f801e871af971c52869e4.md	-	-	1482
+personal	private/40_personal_meetings/안지성_41d19a.md	41d19a85a51f805fa22bed7bf2fa9485	안지성 41d19a85a51f805fa22bed7bf2fa9485.md	-	-	6143
+personal	private/40_personal_meetings/주원.md	42819a85a51f8067a2abcca531783ed9	주원 42819a85a51f8067a2abcca531783ed9.md	-	-	2445
+personal	private/40_personal_meetings/체크_코드.md	42519a85a51f8048b3c6cbac697cb217	체크 코드 42519a85a51f8048b3c6cbac697cb217.md	-	-	10194
+personal	private/40_personal_meetings/체크리스트.md	43019a85a51f80fdba83eb9681d7b97f	체크리스트 43019a85a51f80fdba83eb9681d7b97f.md	-	-	4212
+personal	private/40_personal_meetings/팀원들에게.md	59c19a85a51f8337ac59015c96a69420	팀원들에게 59c19a85a51f8337ac59015c96a69420.md	-	12/4	4205
+personal	private/40_personal_meetings/한부용.md	41d19a85a51f805b9e6dea4f557971d0	한부용 41d19a85a51f805b9e6dea4f557971d0.md	-	-	556
+personal	private/40_personal_meetings/한부용_41d19a.md	41d19a85a51f8083a904fd0f02ffbe86	한부용 41d19a85a51f8083a904fd0f02ffbe86.md	-	-	9179
+personal	private/40_personal_meetings/한부용_주절주절.md	42319a85a51f805a9128fb681b7f61a5	한부용 주절주절 42319a85a51f805a9128fb681b7f61a5.md	v2	-	1401
+personal	private/40_personal_meetings/회의.md	41b19a85a51f80c8ad10dff6b4891fca	회의 41b19a85a51f80c8ad10dff6b4891fca.md	-	-	8643
+personal	private/40_personal_meetings/회의_부가기능_아이디어_통합.md	41d19a85a51f801fb9a7d90946411599	회의 부가기능 아이디어 통합 41d19a85a51f801fb9a7d90946411599.md	-	-	19936
+personal	private/40_personal_meetings/회의를_위한_정리본.md	42219a85a51f80579275ec00df616751	회의를 위한 정리본 42219a85a51f80579275ec00df616751.md	-	-	6732
+team	50_team_delivery/recognition_안지성/description.txt	-	description.txt	-	-	806
+team	50_team_delivery/recognition_안지성/recognition-final-performance-report.md	-	recognition-final-performance-report-20261210T091649-0f38.md	-	-	31129
+team	50_team_delivery/recognition_안지성/recognition-integration-contract.md	-	recognition-integration-contract.md	-	-	17249
+team	50_team_delivery/recognition_안지성/recognition-presentation-summary.md	-	recognition-presentation-summary-20261210T091649-6d15.md	-	-	4337
+team	50_team_delivery/servings_김주원/recipe_ingredients_parsed.csv	-	recipe_ingredients_parsed.csv	-	-	1996717
+team	50_team_delivery/servings_김주원/recipes_with_servings.csv	-	recipes_with_servings.csv	-	-	942617
+team	50_team_delivery/servings_김주원/scale_rules.py	-	scale_rules.py	-	-	4187
+team	50_team_delivery/servings_김주원/인분조절_규칙_팀장전달.md	-	인분조절_규칙_팀장전달.md	-	-	3292
+chat	private/60_chat/개인_채팅_정리_안지성·김민·김아현_(11_1~12_10).md	-	개인 채팅 정리 안지성·김민·김아현 (11 1~12 10).md	-	-	6231
+chat	private/60_chat/실전_프로젝트_채팅_정리_(11_4~12_10).md	-	실전 프로젝트 채팅 정리 (11 4~12 10).md	-	-	7616

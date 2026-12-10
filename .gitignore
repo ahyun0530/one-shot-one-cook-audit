@@ -1,0 +1,13 @@
+# Private local-only materials (personal pages, chat summaries, request memo)
+private/
+
+# Secrets must never be committed
+.env*
+*.tfvars
+*.tfstate*
+*.pem
+*.key
+
+# OS noise
+.DS_Store
+Thumbs.db

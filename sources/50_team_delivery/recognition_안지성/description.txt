@@ -1,0 +1,11 @@
+Recognition 개발 및 성능 개선이 완료되어 최종 산출물을 전달합니다.
+
+전체 기획서 및 개발 명세서를 정리할 때 다음 3개 파일을 우선 참고해 주세요.
+
+1. recognition-integration-contract.md — Agent 연동 계약 및 입출력 구조
+2. recognition-final-performance-report.md — 최종 구현 구조와 성능 개선 과정
+3. recognition-presentation-summary.md — 핵심 기능 및 개선 성과 요약
+
+나머지 인수인계서, 성능 CSV, 웹 Fallback 보고서는 상세 구현 및 검증 근거로 참고하면 됩니다.
+
+Recognition 자체의 구현은 완료됐지만 Backend·Frontend의 일부 입력 경로는 아직 연동 작업이 필요합니다. 또한 외부 레시피는 현재 Planning 미리보기까지만 지원합니다.
