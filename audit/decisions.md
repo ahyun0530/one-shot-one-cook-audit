@@ -29,7 +29,7 @@
 | 영역 | 파일 | 담당 |
 |---|---|---|
 | Agent Cooking | `backend/agent/cooking/engine.py`, `schemas.py`(`CORE_TEMPERATURE`, `FOOD_THERMOMETER`), `validator.py`, `backend/playground/cooking_panel.py`, `backend/agent/tests/test_cooking_generated_policy.py` | 한부용(Cooking 예외) |
-| Agent Planning·Recommendation | `backend/agent/planning/autogen.py`, `backend/agent/recommendation/engine.py`, `policy.json`, `backend/agent/tests/test_autogen.py` | 확인 필요(안지성 추정 — 안지성 파트 문서에서 확인 요청) |
+| Agent Planning | `backend/agent/planning/autogen.py`, `backend/agent/tests/test_autogen.py`, Planning WIP의 온도계 분기(#149·#152) | 안지성(12/11 확인). Recommendation `engine.py`·`policy.json`은 키워드 오탐이라 제외(안지성 Q07) |
 | Backend | `backend/app/schemas/contracts.py`, `backend/app/services/agent_cooking.py`, `backend/tests/test_agent_cooking.py` | 김민 |
 | Flutter | `frontend/lib/plan/cooking_plan_api.dart`, `frontend/lib/prototype/prototype_flow.dart`, `frontend/assets/prototype_v7/navigation.js`(226행 측정 전송, T-C5), `frontend/test/agent_cooking_flow_test.dart`, `frontend/test/cooking_plan_api_test.dart` | 김아현(로컬 제거분 push) |
 
@@ -54,3 +54,12 @@
 | Agent Cooking | 가라아게 익힘 단계가 사용자 확인 코드를 쓰도록 변경, 측정 스키마·검증 정리, 안내 문구 | 한부용(Cooking 예외) |
 | Backend | `MEASUREMENT` 분기 정리, `SAFETY_CONFIRMATION` 그대로 사용 | 김민 |
 | Flutter | 측정 입력 제거, 기존 안전 확인 대화상자 사용 | 김아현 |
+
+## D-003 개발 명세 정본은 Notion (G6) — 결정됨
+
+| 항목 | 내용 |
+|---|---|
+| 결정 | **개발 명세(D1~D6)의 정본은 Notion 개발 명세서**다. 이 저장소의 `standard/`는 Notion에 반영할 수정안이고, 한부용 로컬 작업 공간(`D:\final_project`)은 개인 작업용이라 기준이 아니다 |
+| 결정일·결정자 | 2026-12-11, 한부용 |
+| 기준 순서 | 기획서 v5 → 결정표 → Notion 개발 명세서 → `standard/` 수정안 → `sources/` 사본 |
+| 남은 것 | 승인된 수정안을 Notion에 옮기는 담당·방식은 PR #2 머지 후 정한다. 모노레포 `docs/contracts/`와 OpenAPI의 역할(G1)은 별도 |
