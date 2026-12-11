@@ -57,9 +57,11 @@ audit은 코드를 실행하지 않고 읽기만 했다. (이 파트는 데이�
 
 ### 5. 제출
 
-1. audit 저장소에서 `git pull` → 브랜치 `spec/data-servings-1211` 생성
+1. audit 저장소에서 `git pull` → 브랜치 `spec/data-servings-1211` 생성 (커밋·push는 에이전트가 명령을 안내하고 본인이 실행, AGENTS.md 1-4)
 2. 위 칸을 채우고 handoff(`handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`, 형식은 [handoffs/README](../../handoffs/README.md))를 함께 커밋·push → PR 생성(템플릿에 G 번호)
 3. 한부용이 검토·승인하면 결정표(`audit/decisions.md`)에 기록된다
+
+- 언제든: 막히거나 다른 사람이 정해야 할 것이 생기면 Issue(결정 요청·전달 사항)와 단톡 메시지 초안을 에이전트에게 쓰게 하고, 확인 후 올린다(AGENTS.md 1-5)
 
 ## LangGraph 대조에서 나온 내 항목 (12/11, 근거: [LG-mapping](../../audit/reports/LG-mapping.md))
 

@@ -27,7 +27,7 @@
 
 - 이 저장소의 `code/`는 기준 커밋(00583c3)을 가리키는 서브모듈이다. 사용자의 실제 작업 코드는 사용자가 따로 clone한 `one-shot-one-cook` 저장소다. 두 저장소의 경로를 사용자에게 확인하고, 코드는 그쪽에서 읽고 고친다.
 - 파트 문서의 "코드 작업 목록"이 비어 있으면(결정 대기) 코드를 바꾸지 말고 무엇이 결정 대기인지 사용자에게 알린다.
-- 커밋·push·PR은 사용자가 요청할 때만 한다.
+- 커밋·push·PR은 사용자가 직접 한다(1-4절).
 
 ## 1-2. 다른 저장소로 옮겨 갔을 때 지침 우선순위
 
@@ -41,6 +41,66 @@
 ## 1-3. handoff 작성
 
 작업 단위가 끝날 때, 중단할 때, 한도·오류로 멈출 때 [`handoffs/README.md`](handoffs/README.md) 형식으로 `handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`를 쓴다. 다음 사람이 이 파일만 읽고 이어갈 수 있게 쓴다. 사용자가 정한 것과 에이전트가 한 것을 구분한다. 같은 PR에 함께 올린다.
+
+## 1-4. 커밋·push는 사용자가 한다 (에이전트는 명령만 안내)
+
+에이전트는 `git commit`·`git push`·`gh pr create`를 직접 실행하지 않는다. 파일을 바꾼 뒤에는 아래처럼 **사용자가 실행할 명령을 안내**하고, 사용자가 "했어"라고 하면 `git status`·`git log`로 결과를 확인한다.
+
+안내 예시 (PowerShell):
+
+> 바뀐 파일은 파트 문서와 handoff예요. 먼저 상태를 확인해 주세요.
+> ```powershell
+> cd <audit 저장소 경로>
+> git status --short
+> ```
+> `standard/parts/frontend.md`와 `handoffs/2026-12-11/` 아래 파일만 보이면 이어서 실행해 주세요.
+> ```powershell
+> git switch -c spec/frontend-1211
+> git add standard/parts/frontend.md handoffs/2026-12-11
+> git commit -m "docs: frontend 12/11 opinions and check results"
+> git push -u origin spec/frontend-1211
+> ```
+> push 후 GitHub에서 PR을 열어 주세요(템플릿이 자동으로 채워져요).
+
+- 커밋 메시지는 `docs:` 등 접두어 + 한 줄 요약.
+- `git add .`·`git add -A`를 안내하지 않는다. 바뀐 파일을 이름으로 적는다.
+- 예상과 다른 파일이 보이면 커밋하지 말고 알려 달라고 함께 안내한다.
+- 코드 저장소(`one-shot-one-cook`)의 WIP 브랜치 push도 같은 방식으로 안내한다.
+
+## 1-5. GitHub Issues와 팀 메시지 (사용자 승인 후)
+
+작업 중 아래 상황이 생기면 에이전트는 **초안을 쓰고 사용자에게 보여 준 뒤, 사용자가 승인해야만** 이 저장소 Issues에 올린다.
+
+| 상황 | 템플릿 | 예시 |
+|---|---|---|
+| 팀원이나 한부용이 **당장 정해야 할 것** | `결정 요청`(`.github/ISSUE_TEMPLATE/decision.md`) | "G10: 가전 화면을 제출에 둘지 — 13:00까지 한부용 결정 필요" |
+| 특정 팀원이나 팀 전체에 **알릴 것** | `전달 사항`(`message.md`) | "김민님: 실기기에서 사진 업로드가 422로 거절됨, 로그 첨부" |
+
+- 게시 명령(사용자 승인 후): `gh issue create --title "<제목>" --body-file <초안 파일> --label <label>`. `gh`가 없거나 네트워크가 막혀 있으면 초안만 보여 주고 사용자가 GitHub 웹에서 올리게 안내한다.
+- 승인 질문은 무엇을 어디에 올리는지 한 문장으로 묻는다. 예: "이 결정 요청을 audit 저장소 Issues에 올릴까요?"
+- `@계정` 멘션은 알림이 가므로 사용자가 원할 때만 넣는다.
+- 결정은 Issue가 아니라 PR 승인과 `audit/decisions.md`로 확정된다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
+
+**팀 메시지(단톡 등)**: Issue로 올릴 일 중 급한 것, 또는 마감 지연·리허설 결과처럼 바로 알려야 할 것은 메신저에 붙여 넣을 **짧은 메시지 초안**도 함께 쓴다(3~5줄, 링크 포함). 에이전트는 메신저에 직접 보내지 않는다.
+
+예시:
+> [원샷원쿡] 김아현: 실기기 APK에서 유튜브 공유 수신이 안 돼요(G18). 13:00 결정 필요해서 Issue 올렸어요 → <Issue 링크>. PWA로 시연할지 APK에 추가할지 의견 부탁드려요.
+
+## 1-6. PR·Issues 확인 (세션 시작할 때와 큰 작업 사이)
+
+에이전트는 세션을 시작할 때, 그리고 작업 단위가 끝날 때마다 사용자에게 이 저장소의 PR·Issues를 확인하게 한다. `gh`를 쓸 수 있으면 읽기 명령으로 직접 조회해 요약하고, 없으면 사용자에게 GitHub 웹에서 보라고 안내한다.
+
+```powershell
+gh pr list --state open
+gh pr list --search "review-requested:@me"
+gh issue list --state open
+gh issue list --search "mentions:@me"
+```
+
+- 사용자와 관련 있는 것만 골라 알린다: 내 리뷰 요청, 나를 멘션하거나 내 파트·G 번호를 다룬 Issue, 내 PR에 달린 코멘트·변경 요청.
+- 필요에 따라 다음 행동을 제안한다: 리뷰하기, 답글 초안 쓰기(1-5절처럼 승인 후 게시), 내 파트 문서 갱신, 이미 결정된 내용이면 `git pull`.
+- 한부용(결정권자) 세션이면 열린 PR 중 승인 대기와 마감(assignments.md 일정)이 가까운 결정 요청 Issue를 먼저 알린다.
+- 조회만 하고, 승인·merge·닫기·코멘트는 사용자가 지시할 때만 한다.
 
 ## 2. 기준의 위계
 

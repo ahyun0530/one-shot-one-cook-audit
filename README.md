@@ -22,6 +22,7 @@
 | [`AGENTS.md`](AGENTS.md) | 팀원 AI 에이전트 지침: 계정별 파트 문서 안내 |
 | [`standard/`](standard/README.md) | 공통 개발 기준과 파트별 명세(`parts/`) |
 | [`handoffs/`](handoffs/README.md) | 팀원 에이전트 작업 기록(형식 고정) |
+| Issues | 결정 요청·전달 사항(템플릿 2종, 사용자 승인 후 게시) |
 | `code/` | 기준 코드(서브모듈, 00583c3) |
 | `private/` | 로컬 전용(Git 제외) |
 
