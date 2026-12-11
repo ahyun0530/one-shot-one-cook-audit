@@ -1,6 +1,6 @@
 # AGENTS.md — 원샷원쿡 개발 정합성 작업 저장소
 
-이 저장소는 원샷원쿡 팀의 **결정표와 임시 개발 명세서**(`standard/specs/`, 최종 아님)를 관리한다. 진행 중 개발은 임시 개발 명세서를 따르고(D-004), 최종 확정 시 공식본인 Notion 개발 명세서에 반영한다(D-003). 코드는 [`one-shot-one-cook`](https://github.com/lg-ax-practial-project/one-shot-one-cook)에 있고, 여기서는 고치지 않는다. 이 파일은 팀원이 쓰는 AI 에이전트가 먼저 읽는 지침이다.
+이 저장소는 원샷원쿡 팀원이 **각자 자기 파트 내용을 올리고, 그에 맞춰 임시 개발 명세서**(`standard/specs/`, 최종 아님)를 정리하는 곳이다(D-005). 진행 중 개발은 임시 개발 명세서를 따르고(D-004), 최종 확정 시 공식본인 Notion 개발 명세서에 반영한다(D-003). 코드는 [`one-shot-one-cook`](https://github.com/lg-ax-practial-project/one-shot-one-cook)에 있고, 여기서는 고치지 않는다. 이 파일은 팀원이 쓰는 AI 에이전트가 먼저 읽는 지침이다.
 
 - **Codex(GPT)**: 저장소 루트의 이 `AGENTS.md`를 자동으로 읽는다.
 - **Claude Code**: `CLAUDE.md`가 이 파일을 불러온다(`@AGENTS.md`).
@@ -14,7 +14,7 @@
 
 | GitHub 계정 | 이름 | 파트 문서 |
 |---|---|---|
-| `HBy-cloud` | 한부용 | [standard/parts/infra-cooking.md](standard/parts/infra-cooking.md) (총괄·결정권자) |
+| `HBy-cloud` | 한부용 | [standard/parts/infra-cooking.md](standard/parts/infra-cooking.md) (저장소 관리·명세 반영, 인프라·Cooking 담당) |
 | `Ahnjiseong` | 안지성 | [standard/parts/agent.md](standard/parts/agent.md) |
 | `alsdldhkdwk3-commits` | 김민 | [standard/parts/backend.md](standard/parts/backend.md) |
 | `ahyun0530` | 김아현 | [standard/parts/frontend.md](standard/parts/frontend.md) |
@@ -93,13 +93,13 @@ PR이 열리면 한부용이 검토하고 머지해요. "했어"라고 알려 �
 
 | 상황 | 템플릿 | 예시 |
 |---|---|---|
-| 팀원이나 한부용이 **당장 정해야 할 것** | `결정 요청`(`.github/ISSUE_TEMPLATE/decision.md`) | "G10: 가전 화면을 제출에 둘지 — 13:00까지 한부용 결정 필요" |
+| 다른 파트와 **당장 맞춰야 할 것** | `결정 요청`(`.github/ISSUE_TEMPLATE/decision.md`) | "G10: 가전 화면을 제출에 둘지 — 김민·김아현 의견 필요, 다르면 안지성 조율" |
 | 특정 팀원이나 팀 전체에 **알릴 것** | `전달 사항`(`message.md`) | "김민님: 실기기에서 사진 업로드가 422로 거절됨, 로그 첨부" |
 
 - 게시 명령(사용자 승인 후)도 1-4절처럼 자리표시자 없이 채운 코드 블록으로 보여 준다. 예: `gh issue create --title "[결정] G18: APK 공유 수신" --body-file handoffs/2026-12-11/issue-g18.md --label question`. `gh`가 없거나 네트워크가 막혀 있으면 초안만 보여 주고 사용자가 GitHub 웹에서 올리게 안내한다.
 - 승인 질문은 무엇을 어디에 올리는지 한 문장으로 묻는다. 예: "이 결정 요청을 audit 저장소 Issues에 올릴까요?"
 - `@계정` 멘션은 알림이 가므로 사용자가 원할 때만 넣는다.
-- 결정은 Issue가 아니라 한부용 승인과 `audit/decisions.md` 기록으로 확정된다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
+- 명세는 Issue가 아니라 담당자가 파트 문서에 올린 내용과 `audit/decisions.md` 반영 기록으로 바뀐다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
 
 **팀 메시지(단톡 등)**: Issue로 올릴 일 중 급한 것, 또는 마감 지연·리허설 결과처럼 바로 알려야 할 것은 메신저에 붙여 넣을 **짧은 메시지 초안**도 함께 쓴다(3~5줄, 링크 포함). 에이전트는 메신저에 직접 보내지 않는다.
 
@@ -126,7 +126,7 @@ gh issue list --search "mentions:@me"
 
 - 사용자와 관련 있는 것만 골라 알린다: 내 리뷰 요청, 나를 멘션하거나 내 파트·G 번호를 다룬 Issue, 내 PR에 달린 코멘트·변경 요청.
 - 필요에 따라 다음 행동을 제안한다: 리뷰하기, 답글 초안 쓰기(1-5절처럼 승인 후 게시), 내 파트 문서 갱신, 이미 결정된 내용이면 `git pull`.
-- 한부용(결정권자) 세션이면 열린 PR 중 승인 대기와 마감(assignments.md 일정)이 가까운 결정 요청 Issue를 먼저 알린다.
+- 한부용(저장소 관리) 세션이면 열린 PR 중 검토 대기와 마감(assignments.md 일정)이 가까운 결정 요청 Issue를 먼저 알린다.
 - 조회만 하고, 승인·merge·닫기·코멘트는 사용자가 지시할 때만 한다.
 
 ## 1-7. 개발로 넘어갈 때는 새 개발 세션에서 이어 간다
@@ -155,20 +155,20 @@ gh issue list --search "mentions:@me"
 ## 2. 기준의 위계
 
 1. 기획서 v5 (`sources/10_plan/기획_V5_원샷원쿡_(최종본).md`)
-2. **결정표** [`audit/decisions.md`](audit/decisions.md) — 여기에 기록된 결정만 기준이다
+2. **반영 기록(결정표)** [`audit/decisions.md`](audit/decisions.md) — 담당자 제출을 명세에 반영한 기록
 3. **임시 개발 명세서** [`standard/specs/`](standard/specs/README.md) — 진행 중 개발 기준(D-004). **최종 아님**, 계속 최신화한다
 4. **Notion 개발 명세서(D1~D6)** — 공식본(D-003). 최종 확정 시 임시 개발 명세서를 반영한다
 5. `sources/20_spec/` — Notion 내보내기 사본(12/10). 참고용
 
-위가 아래보다 우선한다. 진행 중에는 Notion보다 임시 개발 명세서가 최신이다. 폼보드, 개인 메모는 기준이 아니다. 한부용 로컬 작업 공간의 명세는 개인 정리본이라 Notion과 다를 수 있으며 기준이 아니다. 결정되지 않은 쟁점은 [`audit/findings.md`](audit/findings.md)에서 "결정 대기"로 본다. 결정 대기 쟁점은 임시 개발 명세서의 `〔임시·G〕` 값으로 구현할 수 있다. 에이전트가 그와 다른 값을 임의로 정하지 않는다. **안전 G3·G12·G16은 결정 전에 코드에 반영하지 않는다.**
+위가 아래보다 우선한다. 진행 중에는 Notion보다 임시 개발 명세서가 최신이다. 폼보드, 개인 메모는 기준이 아니다. 한부용 로컬 작업 공간의 명세는 개인 정리본이라 Notion과 다를 수 있으며 기준이 아니다. 담당자가 아직 올리지 않은 쟁점은 [`audit/findings.md`](audit/findings.md)에 있다. 그런 쟁점은 임시 개발 명세서의 `〔임시·G〕` 값으로 구현할 수 있다. 에이전트가 그와 다른 값을 임의로 정하지 않는다. **안전 G3 최소 시간 값과 G12는 담당자가 올리기 전에 코드에 반영하지 않는다.**
 
 ## 3. 명세를 바꿀 때
 
 - **팀원**: 브랜치(`spec/<파트>-<주제>`)를 만들어 PR을 연다. 한부용이 검토하고 머지한다. git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
 - **한부용**: `main`에 바로 커밋·push한다(관리자 예외). PR은 필요 없다.
-- 결정은 한부용이 승인해 `audit/decisions.md`에 적어야 확정된다. 파트 문서에 적은 의견만으로는 기준이 바뀌지 않는다.
+- 내 파트 항목은 내가 올린 내용이 머지된 뒤 한부용이 임시 명세에 반영하고 `audit/decisions.md`에 기록한다. 다른 파트와 걸친 항목은 관련 담당끼리 맞추고, 다르면 팀장 안지성이 조율한다.
 - 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 handoff "남은 일"에 적고 고치지 않는다.
-- 결정이 필요한 변경은 관련 `G` 번호를 적는다. 승인되면 한부용이 `audit/decisions.md`에 기록한다.
+- 관련 `G` 번호를 적는다.
 - 코드 수정은 `one-shot-one-cook` 저장소에서 자기 파트 작업 목록에 따라 한다.
 
 ## 4. 금지
