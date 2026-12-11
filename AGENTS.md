@@ -51,6 +51,7 @@
 
 - 코드 블록 안에는 **실행할 명령만** 둔다. 설명 문장, `>` 인용 기호, 번호를 코드 블록 안에 넣지 않는다. 필요한 설명은 PowerShell 주석(`#`)으로만 쓴다.
 - `<경로>` 같은 자리표시자를 남기지 않는다. 실제 경로·브랜치·파일 이름을 채워 넣는다.
+- **항상 `git pull`이 먼저다.** 세션을 시작할 때 사용자에게 `git pull`을 먼저 안내하고(다른 팀원 변경·결정 반영), 커밋 안내의 확인 블록도 `git pull`로 시작한다. pull에서 충돌이 나면 커밋하지 말고 멈춘다.
 - 블록은 두 개로 나눈다. **확인 블록**(상태만 보는 명령)과 **실행 블록**(add·commit·push). 설명은 두 블록 **사이가 아니라 앞뒤에** 둔다. 실행 블록 첫 줄에 확인을 다시 넣어 블록 하나만 붙여 넣어도 안전하게 한다.
 - `git add .`·`git add -A`를 쓰지 않는다. 바뀐 파일을 이름으로 적는다.
 
@@ -58,11 +59,12 @@
 
 ---
 
-바뀐 파일은 `standard/parts/frontend.md`와 `handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md`예요. 아래 두 블록을 차례로 붙여 넣어 주세요. 첫 블록 결과에 이 두 파일 말고 다른 파일이 보이면 두 번째 블록은 실행하지 말고 알려 주세요.
+바뀐 파일은 `standard/parts/frontend.md`와 `handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md`예요. 아래 두 블록을 차례로 붙여 넣어 주세요. 첫 블록에서 pull 충돌(CONFLICT)이 나거나, 이 두 파일 말고 다른 파일이 보이면 두 번째 블록은 실행하지 말고 알려 주세요.
 
 ```powershell
-# 1) 확인만 합니다
+# 1) 최신 받기 + 확인
 cd D:\work\one-shot-one-cook-audit
+git pull
 git status --short
 ```
 
@@ -123,6 +125,29 @@ gh issue list --search "mentions:@me"
 - 필요에 따라 다음 행동을 제안한다: 리뷰하기, 답글 초안 쓰기(1-5절처럼 승인 후 게시), 내 파트 문서 갱신, 이미 결정된 내용이면 `git pull`.
 - 한부용(결정권자) 세션이면 열린 PR 중 승인 대기와 마감(assignments.md 일정)이 가까운 결정 요청 Issue를 먼저 알린다.
 - 조회만 하고, 승인·merge·닫기·코멘트는 사용자가 지시할 때만 한다.
+
+## 1-7. 개발로 넘어갈 때는 새 개발 세션에서 이어 간다
+
+이 저장소의 세션은 **기준 확인·의견·기록용**이다. 결정이 승인되고 파트 문서의 "코드 작업 목록"이 채워져 실제 코드를 고칠 차례가 되면, 같은 세션에서 계속하지 말고 사용자에게 **코드 저장소(`one-shot-one-cook`)에서 새 개발 세션을 열도록** 안내한다.
+
+1. 지금 세션의 handoff를 먼저 쓴다(1-3절). "다음에 할 일"에 개발 세션이 할 일을 적는다.
+2. 사용자에게 커밋·push를 안내한다(1-4절). 개발 세션이 최신 기준을 raw 링크로 읽으려면 main에 반영돼 있어야 한다. PR 승인 전이면 브랜치 이름을 시작 프롬프트에 적는다.
+3. 아래 모양의 **시작 프롬프트**를 채워서 `text` 코드 블록으로 준다. 사용자는 코드 저장소 폴더에서 새 세션(Claude Code, Codex, Cursor 등 평소 도구)을 열고 그대로 붙여 넣는다.
+
+```text
+원샷원쿡 개발을 이어 간다. 먼저 아래를 읽고 따라라.
+1) 공통 지침: https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/AGENTS.md
+2) 내 파트 문서: https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/standard/parts/frontend.md
+3) 직전 기록: https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/handoffs/2026-12-12/0930-ahyun0530-frontend-dev-start.md
+이 저장소(one-shot-one-cook)의 자체 지침도 읽고, 충돌하면 멈추고 나에게 물어라(공통 지침 1-2절).
+할 일: 파트 문서 "코드 작업 목록"의 1번부터. 시작 전에 git pull 하고, 작업 브랜치는 dev/ahyun-<주제>로 만든다.
+커밋·push는 내가 한다. 명령만 안내해라(공통 지침 1-4절).
+작업이 끝나거나 멈추면 audit 저장소 handoffs/에 넣을 handoff를 코드 블록으로 써 줘라.
+```
+
+- 예시의 파트 문서·handoff 링크와 브랜치 이름은 사용자에 맞게 채운다(자리표시자 금지).
+- 개발 세션의 handoff도 audit 저장소 `handoffs/`에 남긴다(작업 경로가 달라도 기록은 한곳).
+- 개발 세션은 결정 대기 쟁점을 코드에 반영하지 않는다(2절). 결정이 필요해지면 1-5절대로 Issue 초안을 쓴다.
 
 ## 2. 기준의 위계
 
