@@ -49,6 +49,8 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 | 3 | `auto_generate=True`로 검수 레시피 하나 계획 생성 | 검수 데이터를 건너뛰는지(`nodes.py:43`) | 건너뛴다: 검수 데이터 조회 횟수 `auto_generate=False` **1회** / `True` **0회**(`nodes.py:43`) | 같은 동작. WIP는 이 동작을 바꾸지 않았다 |
 | 4 | `run_menu_request`를 TEXT 3종(메뉴명·자연어·추천)과 `DISH_PHOTO`로 호출 | Agent 반환에는 `decision`·`decision_reason`이 있다(`menu_flow.py:69`). **HTTP TEXT 응답에는 없다**는 점과 `allow_external` 기본값 True 동작을 구분해 기록(G5) | Agent 반환 계약 검증: `decision`·`decision_reason` 있음, HTTP TEXT 응답에는 없음, Backend 호출부 0건, `allow_external` 기본 True(`menu_flow.py:60`). **테스트용 provider 기반 메뉴 인식 검증**(실제 LLM·Vision·외부 검색 호출 없음, 상세는 보고서 부록 A) | 해당 없음(WIP는 Recognition을 바꾸지 않음) |
 
+> **2-1 참고 (12/11 한부용 추가)**: 김민 PR #137(12/10 병합)이 ① `maff-chicken-karaage-v1` 2인분을 실제 OpenAI `gpt-4.1-mini`로 단독 2회 READY, FastAPI → Redis → Celery 1회 READY, 같은 세션 `/start` 200까지 확인했다(dev 화면·조리 완료는 미검증). ② `ext-b474ad2f3d840b82`의 실호출 기록은 audit에 없다. 대표 시연 레시피는 한부용이 정하며, 같은 근거가 [backend.md 참고 자료](backend.md)에도 있다.
+
 ### 3. 결정 의견 (내 담당)
 
 #### G2. 조리 카드의 단계 제목·상세·단계별 분량(생산자 없음)
