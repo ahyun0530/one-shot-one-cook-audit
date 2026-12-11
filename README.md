@@ -33,9 +33,17 @@
 ## 팀원이 할 일
 
 1. **내 파트 문서의 빈칸을 채웁니다**(실행 결과·의견). 마감 **12/12 11:00**.
-   [안지성](standard/parts/agent.md) · [김민](standard/parts/backend.md) · [김아현](standard/parts/frontend.md) · [김주원](standard/parts/data-servings.md)
 2. **브랜치에서 PR로 올립니다.** main에는 직접 올릴 수 없습니다. GitHub 웹, 로컬, AI 중 편한 방법을 쓰면 됩니다.
-3. 한부용이 검토하고 머지합니다. 결정은 한부용이 결정표에 적어야 확정되고, Notion 개발 명세서에 반영됩니다.
+3. 한부용이 검토하고 머지합니다. 결정은 한부용이 결정표에 적어야 확정되고, 임시 개발 명세서에 반영됩니다.
+
+### 제출 현황 (한부용이 갱신. 🟡 부분 완료 = 제출했지만 결정·확인이 남음, ✅ 완료 = 남은 것 없음)
+
+| 팀원 | 파트 문서 | 상태 |
+|---|---|---|
+| 안지성 | [Agent](standard/parts/agent.md) | 🟡 부분 완료 (12/11 제출, #3) · 한부용 결정·확인 대기 4건 |
+| 김민 | [Backend](standard/parts/backend.md) | ⬜ 대기 |
+| 김아현 | [Frontend](standard/parts/frontend.md) | ⬜ 대기 |
+| 김주원 | [데이터·인분](standard/parts/data-servings.md) | ⬜ 대기 |
 
 어려우면 단톡으로 한부용에게 보내 주세요.
 
