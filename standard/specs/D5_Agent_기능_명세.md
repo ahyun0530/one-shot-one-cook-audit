@@ -36,7 +36,7 @@
 | Backend 위치 | backend/app/ |
 | Agent 위치 | backend/agent/ |
 | 실행 방식 | Celery Worker에서 Python 함수 직접 호출 |
-| 계약 정본 | app.schemas.contracts |
+| 계약 정본 | app.schemas.contracts 〔임시·G6〕(타입 기준 결정 대기) |
 | 계약 단계 | C0 연결 검증 / C1 실제 기능 |
 | Vision 모델 | OpenAI 우선, Gemini 비교 |
 | 조리 사진 호출 | 기본 1회 |

@@ -43,7 +43,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 #### G6. 명세 단일 출처
 
 - 선택지: 편집 원본·경계별 타입·생성 산출물·충돌 처리 순서 지정
-- audit 추천: **충돌 있음** — 작업명세 §7(241-250)은 모노레포 `docs/specs/`, 이 문서는 audit `standard/`. 편집 위치·판·D1~D6 적용 대상 판을 함께 정한다. 생성 OpenAPI는 공통
+- 명세 정본은 Notion으로 확정(D-003, 모노레포 추천 철회). 남은 것: 타입 기준(OpenAPI·schemas·계약서)과 생성 OpenAPI. (이전 기록: 작업명세 §7은 모노레포 `docs/specs/`, 이 문서는 audit `standard/`를 추천했다.) 편집 위치·판·D1~D6 적용 대상 판을 함께 정한다. 생성 OpenAPI는 공통
 - 결정: 한부용
 - 자세히: [findings](../../audit/findings.md)
 

@@ -30,7 +30,7 @@
 | TC-E2E-02 | `normal_` 사진 → \(다음\) | GO_NEXT → EVT-01 수락, 다음 task `active` |
 | TC-E2E-03 | `adjust_` 사진 | 버전 +1, 해당 task `duration_s` 증가, 미시작 task 시각은 그대로 〔임시·G9〕, `alerts` 교체 |
 | TC-E2E-04 | `steam_` 최초 및 재촬영 2회 | 최초+재촬영 최대 2회 후 ANSWER_QUESTION(`waiting_input`) 또는 MEASURE → 답변 근거에 따라 NORMAL·ADJUST·UNKNOWN |
-| TC-E2E-05 | 가라아게 사진 → 사용자 확인 없이 완료 → 확인 후 완료 〔D-001·D-002〕 | 사진 NORMAL로는 충족 안 됨 → `SAFETY_CONFIRMATION_REQUIRED` → 확인 + 최소 시간 충족 후에만 완료 |
+| TC-E2E-05 | 가라아게 사진 → 사용자 확인 없이 완료 → 확인 후 완료 〔D-001·D-002〕 | 사진 NORMAL로는 충족 안 됨 → `SAFETY_CONFIRMATION_REQUIRED` → 확인 + 최소 시간 충족 후에만 완료(값 〔임시·G3〕, 현재 0초라 검사가 걸리지 않음) |
 | TC-E2E-06 | 가전 설정 승인(mock), 범위 밖 값 승인 | `mock_sent` + `manual_instruction` / 422 `SETTING_OUT_OF_RANGE` |
 | TC-E2E-07 | 마지막 task → API-06 → API-27 → API-07 | 요약에 보정 내역, 이력 목록 맨 위에 방금 세션 |
 | TC-E2E-08 | 1차-B: 동의 → 가전 조회·등록 → 메뉴명 → 취향 → 위 흐름 → 이력 | S01부터 S12까지 끊김 없음 |
