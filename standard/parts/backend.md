@@ -1,7 +1,7 @@
 # 파트 명세: Backend API·세션·DB
 
 - 담당: 김민 (`alsdldhkdwk3-commits`)
-- 상태: **초안 — 결정 대기**. 결정표에 기록되는 대로 채운다.
+- 상태: **초안 — 담당 제출 대기**. 올린 내용이 임시 개발 명세서에 반영되면 `audit/decisions.md`에 기록된다(D-005).
 - 코드 범위(`one-shot-one-cook`): `backend/app/**`, `backend/migrations/**`, `backend/openapi.json`
 
 ## 확정된 기준 (결정표)
@@ -9,9 +9,9 @@
 - D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: `app/schemas/contracts.py`, `app/services/agent_cooking.py` 측정 분기 제거, `safety_confirmed` 유지
 
-## 결정 대기 (내가 답할 것)
+## 담당 제출 대기 (내가 올릴 것)
 
-- 내 파트에 걸린 임시값: G2(Session 투영), G4(`base_servings`), G5(TEXT 응답 필드), G7(`plan_version`), G8(SQLite 알려진 차이), G10·G11(API 목록), G13(오류 코드) → [임시 개발 명세서](../specs/README.md)
+- 내 파트에 걸린 항목: G2(Session 투영 — 안지성 생산 쪽은 반영됨 D-006, 필드 이름·자료형은 합의 대기), G4(`base_servings`), G5(TEXT 응답 필드 — 안지성 제안 반영됨 D-006, HTTP·사진 계약은 김민과 합의 대기), G7(`plan_version`), G8(SQLite 알려진 차이), G10·G11(API 목록), G13(오류 코드) → [임시 개발 명세서](../specs/README.md)
 
 ★G1 OpenAPI 재생성 절차, G8 D4 저장 구조, G10·G11 API 목록, G13 오류 코드, G17 폴링·완료 요약 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 
@@ -85,7 +85,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 - 선택지: ① 가전 흐름 제출 포함(Backend 이벤트 전달 + 화면) ② 제외하고 v5·명세 문구 정리
 - audit 추천: 결정 필요(작업량 고려)
-- 담당: 김민. 이 문서에 올린 내용대로 명세에 반영한다
+- 담당: 공동: 김민(API·이벤트 전달)·김아현(가전 화면)·한부용(Cooking 가전 처리), 다르면 안지성 조율. API 쪽은 이 문서에 올린 내용대로 반영한다
 - 자세히: [findings](../../audit/findings.md)
 
 > **내 의견** (김민)
@@ -174,7 +174,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 1. 위 칸을 채운다.
 2. 브랜치에서 PR로 올린다(GitHub 웹·로컬·AI 중 편한 방법). AI로 작업했다면 handoff도 함께 올린다.
-3. 한부용이 검토·머지하고, 결정은 `audit/decisions.md`에 기록된다.
+3. 한부용이 PR을 검토·머지하고, 올린 내용을 임시 개발 명세서에 반영해 `audit/decisions.md`에 기록한다(D-005). 다른 파트와 다르면 팀장 안지성이 조율한다.
 
 - 코드 작업 목록이 채워져 개발을 시작할 때: 이 세션에서 handoff를 쓰고, 코드 저장소에서 **새 개발 세션**을 연다(AGENTS.md 1-7, 에이전트가 시작 프롬프트를 준다).
 - 언제든: 막히거나 다른 사람이 정해야 할 것이 생기면 Issue(결정 요청·전달 사항)와 단톡 메시지 초안을 에이전트에게 쓰게 하고, 확인 후 올린다(AGENTS.md 1-5)

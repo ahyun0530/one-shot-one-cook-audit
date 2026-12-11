@@ -1,7 +1,7 @@
 # 파트 명세: Agent (Planning·Cooking·Recognition·Recommendation)
 
 - 담당: 안지성 (`Ahnjiseong`)
-- 상태: **초안 — 결정 대기**. 결정표에 기록되는 대로 채운다.
+- 상태: **제출 반영됨(D-006)**. G2·G5는 다른 파트와 합의 대기, G3 최소 시간 값은 팀 안전 결정 대기. 올린 내용이 임시 개발 명세서에 반영되면 `audit/decisions.md`에 기록된다(D-005).
 - 12/11 기록: 1~4절의 `내 의견`은 **안지성이 정한 의견**이다(12/11 17:14). **12/11 임시 개발 명세서 v0.3에 반영했다**(`audit/decisions.md` D-006). 의견 안의 "한부용 개별 안전 승인 필요"는 역할 기준(D-005) 이전 표현이다. G12는 다른 파트(Cooking·화면) 항목이라 의견으로만 둔다.
 - 코드 범위(`one-shot-one-cook`): `backend/agent/**` (Cooking 엔진은 한부용 담당)
 
@@ -10,11 +10,13 @@
 - D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: Planning 생성(`autogen.py`)의 측정 요구 제거 대상
 
-## 결정 대기 (내가 답할 것)
+## 내 쟁점 상태 (12/11 제출 반영 후)
 
-- 내 파트에 걸린 임시값: G2(단계 제목·재료 생산), G3(최소 시간 기산), G5(`allow_external` 기본 False), G16(시연 계획 시작 조건), G7 → [임시 개발 명세서](../specs/README.md)
+- **반영됨(D-006, `〔반영·안지성〕`)**: ★G2 단계 제목·상세·단계별 분량 생산(필드 이름·자료형·재료 분할 표시는 김민·김아현과 합의 대기), ★G5 메뉴 인식 3건 연결(HTTP·사진 계약과 외부 검색 비동기 여부는 김민과 합의 대기, dev 플래그는 한부용 확인 대기), ★G16 시연 계획 실행 조건(Cooking 시작 검사는 한부용).
+- **제안 반영·값 대기**: G3 가열 작업 적용·가열 시작 기산 제안. 적용 작업·최소 시간 값·기산 이벤트는 팀 안전 결정 대기이며, 값이 올라오기 전에는 구현하지 않는다.
+- **남은 임시값**: G7(`plan_version`, 김민·한부용 공동) → [임시 개발 명세서](../specs/README.md)
 
-★G2 단계 제목·분량 생산, ★G5 메뉴 인식 3건 연결, ★G16 시연 허용 범위 안 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
+자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 
 ## 12/11 내가 할 일 (모든 팀원 같은 형식)
 
@@ -49,7 +51,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 | 3 | `auto_generate=True`로 검수 레시피 하나 계획 생성 | 검수 데이터를 건너뛰는지(`nodes.py:43`) | 건너뛴다: 검수 데이터 조회 횟수 `auto_generate=False` **1회** / `True` **0회**(`nodes.py:43`) | 같은 동작. WIP는 이 동작을 바꾸지 않았다 |
 | 4 | `run_menu_request`를 TEXT 3종(메뉴명·자연어·추천)과 `DISH_PHOTO`로 호출 | Agent 반환에는 `decision`·`decision_reason`이 있다(`menu_flow.py:69`). **HTTP TEXT 응답에는 없다**는 점과 `allow_external` 기본값 True 동작을 구분해 기록(G5) | Agent 반환 계약 검증: `decision`·`decision_reason` 있음, HTTP TEXT 응답에는 없음, Backend 호출부 0건, `allow_external` 기본 True(`menu_flow.py:60`). **테스트용 provider 기반 메뉴 인식 검증**(실제 LLM·Vision·외부 검색 호출 없음, 상세는 보고서 부록 A) | 해당 없음(WIP는 Recognition을 바꾸지 않음) |
 
-> **2-1 참고 (12/11 한부용 추가)**: 김민 PR #137(12/10 병합)이 ① `maff-chicken-karaage-v1` 2인분을 실제 OpenAI `gpt-4.1-mini`로 단독 2회 READY, FastAPI → Redis → Celery 1회 READY, 같은 세션 `/start` 200까지 확인했다(dev 화면·조리 완료는 미검증). ② `ext-b474ad2f3d840b82`의 실호출 기록은 audit에 없다. 대표 시연 레시피는 한부용이 정하며, 같은 근거가 [backend.md 참고 자료](backend.md)에도 있다.
+> **2-1 참고 (12/11 한부용 추가)**: 김민 PR #137(12/10 병합)이 ① `maff-chicken-karaage-v1` 2인분을 실제 OpenAI `gpt-4.1-mini`로 단독 2회 READY, FastAPI → Redis → Celery 1회 READY, 같은 세션 `/start` 200까지 확인했다(dev 화면·조리 완료는 미검증). ② `ext-b474ad2f3d840b82`의 실호출 기록은 audit에 없다. 대표 시연 레시피는 팀과 확정이 필요하며(3절 G16 안지성 의견), 같은 근거가 [backend.md 참고 자료](backend.md)에도 있다.
 
 ### 3. 결정 의견 (내 담당)
 
@@ -57,7 +59,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 - 선택지: ① Planning에 `title`·단계별 `ingredients[{name,amount_text}]` 추가, Backend가 같은 task ID로 투영 ② Backend가 기존 데이터로 조합
 - audit 추천: ①
-- 담당: 안지성. 이 문서에 올린 내용대로 명세에 반영한다
+- 담당: 공동: 안지성(Planning 생산)·김민(Session 투영)·김아현(화면 표시), 다르면 안지성 조율. 안지성 생산 쪽은 이 문서에 올린 내용대로 반영했다(D-006)
 - 자세히: [findings](../../audit/findings.md)
 
 > **내 의견** (안지성)
@@ -81,7 +83,7 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 - 선택지: ① 시연 메뉴만 허용(플래그·표시 문구) ② 검수된 레시피만 ③ 현행 유지
 - audit 추천: ①
-- 담당: 안지성. 안전 항목이라 관련 파트와 맞춰 올린다
+- 담당: 공동: 안지성(시연 계획 생성·허용 범위)·한부용(Cooking 시작 검사), 다르면 안지성 조율. 안전 항목. 안지성 쪽은 이 문서에 올린 내용대로 반영했다(D-006)
 - 자세히: [findings](../../audit/findings.md)
 
 > **내 의견** (안지성) — 이번 제출 범위에 한정한 의견. **한부용 개별 안전 승인 필요**
@@ -116,14 +118,14 @@ audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c
 
 1. 위 칸을 채운다.
 2. 브랜치에서 PR로 올린다(GitHub 웹·로컬·AI 중 편한 방법). AI로 작업했다면 handoff도 함께 올린다.
-3. 한부용이 검토·머지하고, 결정은 `audit/decisions.md`에 기록된다.
+3. 한부용이 PR을 검토·머지하고, 올린 내용을 임시 개발 명세서에 반영해 `audit/decisions.md`에 기록한다(D-005). 다른 파트와 다르면 팀장 안지성이 조율한다.
 
 - 코드 작업 목록이 채워져 개발을 시작할 때: 이 세션에서 handoff를 쓰고, 코드 저장소에서 **새 개발 세션**을 연다(AGENTS.md 1-7, 에이전트가 시작 프롬프트를 준다).
 - 언제든: 막히거나 다른 사람이 정해야 할 것이 생기면 Issue(결정 요청·전달 사항)와 단톡 메시지 초안을 에이전트에게 쓰게 하고, 확인 후 올린다(AGENTS.md 1-5)
 
 ## LangGraph 대조에서 나온 내 항목 (12/11, 근거: [LG-mapping](../../audit/reports/LG-mapping.md))
 
-- **설명서 수정**: D-001 반영 9곳(LG:33·195·208·212·236·257·271·283·293). "서버 안전 최소 시간"은 G3 결정 전까지 동작하는 기능처럼 쓰지 않는다(자동 생성 계획은 지금 0초).
+- **설명서 수정**: D-001 반영 9곳(LG:33·195·208·212·236·257·271·283·293). "서버 안전 최소 시간"은 G3 최소 시간 값이 정해지기 전까지 동작하는 기능처럼 쓰지 않는다(자동 생성 계획은 지금 0초).
 - **설명서 수정**: 노드 표에 "실제 등록 노드" 열 추가(독립 StateGraph 3개, 13/12/20, interrupt 없음, 대기는 API 재호출).
 - **설명서·도면 수정**: Cooking 도면에 없는 분기 2개(완료 의도 → 완료 검증, 진행 중 → 계속 조리), 취향 기반 추천은 "구조화 RECOMMEND에서만 동작"으로, 참고 영상은 별도 `GET /v1/reference-video`로.
 - **G16 관련**: `auto_generate`가 켜지면 검수 데이터를 읽지 않는다(`nodes.py:43`). 검수 데이터 우선 여부 제안.

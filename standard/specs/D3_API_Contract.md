@@ -1,11 +1,12 @@
 # API - Contract
 
-> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.3, 2026-12-11 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
+> ⚠️ **임시 개발 명세서 — 최종 아님** (v0.4, 2026-12-11 갱신) · 진행에 따라 계속 최신화한다. 개발은 이 문서를 따르고, 최종 확정 시 공식본인 Notion `개발 명세서`에 반영한다(D-004) · 원문: `sources/20_spec/API_-_Contract.md` · 표시 규칙·임시값 목록은 [README](README.md)
 > 이 판은 원문 양식을 유지하고 결정표(`audit/decisions.md`)와 쟁점 목록(`audit/findings.md`)만 반영했다. `〔D-…〕`는 확정, `〔임시·G…〕`는 audit 추천을 임시값으로 넣은 것이다(결정되면 값만 바꾼다).
 > - **알려진 차이**: 명세에만 있는 API 10개 〔임시·G10〕(appliance-candidates, 가전 삭제·상태, preference-options, me/preferences GET·PUT·recipes, sessions/{}/videos(코드는 reference-video), final-photo, utterances)는 제출 포함 여부를 하나씩 정한다. 코드에만 있는 API 〔임시·G11〕(questions, voice-intent, cooking-speech, guest-tokens, catalog/appliances, recognitions/text, menu-plans)는 이 문서에 추가 대상이다.
 > - `plan_version` 의미 〔임시·G7〕: 이 문서는 상태 버전(생성 시 0), D4는 계획 버전(기본 1), 코드는 세션·Agent 두 버전. 결정 전까지 **코드 현행 동작**을 따른다.
 > - 기준 인분 〔임시·G4〕: 세션 생성 요청에 `base_servings`(정수 1–20)와 출처를 추가한다. 화면 선택지(1·2·3·4·6)와 범위 통일은 결정 대기.
-> - 단계 카드 〔반영·안지성〕(G2, 투영·표시는 김민·김아현 대기): Planning `CookingTask`에 `title`·`ingredients[{name, amount_text}]` 추가 → Backend가 같은 task ID로 Session `tasks[]`에 투영. Session `label`은 호환용으로 유지하고 Planning `label`(분류값)을 제목으로 쓰지 않는다. 원문에 없는 분량은 추정하지 않는다 (안지성 의견 12/11, PR #3).
+> - 단계 카드 〔반영·안지성〕(G2) Planning이 단계 제목·상세 설명·단계별 재료와 분량을 만든다. 작업 분류용 Planning `label`은 화면 제목으로 쓰지 않고 원문에 없는 단계별 분량은 추정하지 않는다. 재료 분할·재사용 표시 규칙과 최종 필드 이름·자료형은 김민·김아현과 합의 대기.
+> - 메뉴 인식 〔반영·안지성〕(G5) 메뉴명·자연어·완성 음식 사진에 같은 메뉴 판정 정책을 적용한다. DB를 먼저 조회하고 같은 메뉴가 없으면 허용 조건에 따라 자동 외부 검색한다. 알레르기·제외 조건에는 웹 제안을 하지 않는다. TEXT 응답에 `decision`·`menu`·`decision_reason`을 전달하는 계약과 사진 입력의 기존 Celery Job 확장 방식은 김민과 합의 대기. `allow_external` 기본값은 False, 허용 경로에서는 명시적으로 True를 넘기는 안을 제안했다. 외부 검색 비동기 처리 가능 여부는 김민과 확인한다.
 > - 공식본은 Notion 〔D-003〕, 진행 중 개발 기준은 이 문서 〔D-004〕. OpenAPI 〔임시·G1〕: 위 결정을 반영한 **뒤에** 라우터에서 `openapi.json`을 재생성하고 CI에서 차이를 검사한다.
 > - 오류 코드 추가 〔임시·G13〕: `SAFETY_CONFIRMATION_REQUIRED`, `SAFETY_MINIMUM_UNMET`, `GUEST_DISABLED`, `FEATURE_DISABLED`를 11장 표에 추가한다.
 
@@ -245,7 +246,7 @@ API ID는 D3 v2와 같습니다. `?`는 생략 가능한 입력이고, 전체 �
 | --- | --- |
 | `check_id` | 예: `karaage_core_temp` |
 | `accepted_methods` | 인정하는 확인 방법. 닭고기는 사용자 확인(`SAFETY_CONFIRMATION`) 〔D-001·D-002〕 |
-| `threshold` | 안전 최소 시간 `min_elapsed_s`(서버 시각 기준). 기산은 **가열 작업의 가열 시작 시각** 〔반영·안지성〕(G3, PR #3). **값은 대기**(Cooking 담당 한부용, 안전 항목이라 안지성과 맞춤). 결정 전 현행 코드는 0초라 검사가 걸리지 않는다 |
+| `threshold` | 안전 최소 시간 `min_elapsed_s`(서버 시각 기준). 안지성은 실제 가열 작업에 적용하고 가열 시작 시각부터 재는 방향을 제안했다. 적용 작업·최소 시간 값·기산 이벤트는 팀 안전 결정 대기이며 최소 시간 값은 비워 둔다. 현행 코드의 0초는 검사가 걸리지 않는 상태다. |
 | `threshold_text` | 화면에 보여줄 문장 |
 | `source` | 기준의 근거 문서와 URL (공공기관 자료 우선) |
 | `verified`, `verified_by`, `verified_at` | 팀이 근거를 확인했는지 |
