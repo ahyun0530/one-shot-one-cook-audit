@@ -41,7 +41,7 @@
 
 ## 12/11 내가 할 일 (모든 팀원 같은 형식)
 
-순서대로 하고, 결과와 의견을 이 문서에 적어 `main`에 push한다(PR 불필요, git이 어려우면 단톡으로 한부용에게 보내면 한부용이 기록한다). **마감: WIP push·★ 결정 의견 12/11 13:00, 실행 결과·나머지 의견 18:00** (전체 일정은 [assignments](../../audit/assignments.md)).
+순서대로 하고, 결과와 의견을 이 문서에 적어 PR로 올린다(브랜치 `spec/data-servings-1211`, 한부용이 검토·머지). git이 어려우면 단톡으로 한부용에게 보내면 한부용이 기록한다. **마감: WIP push·★ 결정 의견 12/11 13:00, 실행 결과·나머지 의견 18:00** (전체 일정은 [assignments](../../audit/assignments.md)).
 
 ### 1. 작업 중인 코드 올리기 (WIP 브랜치)
 
@@ -84,8 +84,8 @@ audit은 코드를 실행하지 않고 읽기만 했다. (이 파트는 데이�
 
 ### 5. 제출
 
-1. **먼저 `git pull`** → `main`에서 바로 작업 (커밋·push는 에이전트가 명령을 안내하고 본인이 실행, AGENTS.md 1-4)
-2. 위 칸을 채우고 handoff(`handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`, 형식은 [handoffs/README](../../handoffs/README.md))를 함께 커밋·push(커밋 메시지에 G 번호)
+1. **먼저 `git pull`** → 브랜치 `spec/data-servings-1211` 생성 (커밋·push는 에이전트가 명령을 안내하고 본인이 실행, AGENTS.md 1-4)
+2. 위 칸을 채우고 handoff(`handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`, 형식은 [handoffs/README](../../handoffs/README.md))를 함께 커밋·push → PR 생성(템플릿에 G 번호) → 한부용이 검토·머지
 3. 한부용이 검토·승인하면 결정표(`audit/decisions.md`)에 기록된다
 
 - 코드 작업 목록이 채워져 개발을 시작할 때: 이 세션에서 handoff를 쓰고, 코드 저장소에서 **새 개발 세션**을 연다(AGENTS.md 1-7, 에이전트가 시작 프롬프트를 준다).

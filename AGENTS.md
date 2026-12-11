@@ -73,12 +73,14 @@ git status --short
 ```powershell
 # 2) 커밋과 push
 cd D:\work\one-shot-one-cook-audit
+git switch -c spec/frontend-1211
 git add standard/parts/frontend.md handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md
 git commit -m "docs: frontend 12/11 opinions and check results"
-git push
+git push -u origin spec/frontend-1211
+gh pr create --fill
 ```
 
-push가 끝나면 "했어"라고 알려 주세요. 제가 반영됐는지 확인할게요.
+PR이 열리면 한부용이 검토하고 머지해요. "했어"라고 알려 주시면 PR이 열렸는지 확인할게요.
 
 ---
 
@@ -162,7 +164,8 @@ gh issue list --search "mentions:@me"
 
 ## 3. 명세를 바꿀 때
 
-- `main`에 바로 커밋·push한다. 브랜치·PR은 필요 없다(검토를 받고 싶을 때만 선택). git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
+- **팀원**: 브랜치(`spec/<파트>-<주제>`)를 만들어 PR을 연다. 한부용이 검토하고 머지한다. git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
+- **한부용**: `main`에 바로 커밋·push한다(관리자 예외). PR은 필요 없다.
 - 결정은 한부용이 승인해 `audit/decisions.md`에 적어야 확정된다. 파트 문서에 적은 의견만으로는 기준이 바뀌지 않는다.
 - 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 handoff "남은 일"에 적고 고치지 않는다.
 - 결정이 필요한 변경은 관련 `G` 번호를 적는다. 승인되면 한부용이 `audit/decisions.md`에 기록한다.
