@@ -18,7 +18,7 @@
 | `Ahnjiseong` | 안지성 | [standard/parts/agent.md](standard/parts/agent.md) |
 | `alsdldhkdwk3-commits` | 김민 | [standard/parts/backend.md](standard/parts/backend.md) |
 | `ahyun0530` | 김아현 | [standard/parts/frontend.md](standard/parts/frontend.md) |
-| `j-wonee` | 김주원 | [standard/parts/data-servings.md](standard/parts/data-servings.md) |
+| `j-wonee` | 김주원 | [standard/parts/data-servings.md](standard/parts/data-servings.md) (인분·폼보드) |
 
 표에 없는 계정이면 작업하지 말고 사용자에게 한부용에게 확인하라고 안내한다.
 
