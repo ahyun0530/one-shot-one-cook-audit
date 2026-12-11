@@ -19,6 +19,8 @@
 | `audit/id-index.csv`, [`audit/id-index-summary.md`](audit/id-index-summary.md) | 명세↔코드 키 색인(API 경로, 코드 문자열, DB 테이블) |
 | `audit/prs/`, `audit/prs.tsv` | PR 141건 본문·파일 목록 |
 | [`sources/`](sources/README.md) | 기획서·명세(D1~D6)·팀 전달 자료 정리본과 판 표 |
+| [`AGENTS.md`](AGENTS.md) | 팀원 AI 에이전트 지침: 계정별 파트 문서 안내 |
+| [`standard/`](standard/README.md) | 공통 개발 기준과 파트별 명세(`parts/`) |
 | `code/` | 기준 코드(서브모듈, 00583c3) |
 | `private/` | 로컬 전용(Git 제외) |
 
@@ -28,3 +30,9 @@
 - D-002 대신 기존 사용자 안전 확인(`SAFETY_CONFIRMATION`) + 안전 최소 시간 유지
 
 자세한 내용과 담당자별 작업은 [결정표](audit/decisions.md)를 보세요.
+
+## 작업 방식
+
+1. `git clone` 후 자기 파트 문서(`standard/parts/`)를 기준으로 코드를 맞춘다. 갱신은 `git pull`.
+2. 명세를 바꿀 때는 `main`에 직접 push하지 않고 브랜치(`spec/<파트>-<주제>`)를 만들어 PR을 연다.
+3. 한부용이 검토·승인 후 merge한다. 결정 사항은 `audit/decisions.md`에 기록된다.

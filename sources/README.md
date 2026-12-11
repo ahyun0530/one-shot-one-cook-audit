@@ -14,7 +14,7 @@
 | `20_spec/` | D1~D6 전 판, API·AGENT Contract, Validation, 개발 명세서·문서 목록, 개발전필독 v2, 개발 환경 정리, 1203 최신화 공지 | 가능 |
 | `30_context/` | 조리 Agent 기획 V1~V4, AJS 기능·요구사항, 화면 설계서(김주원), 기능 구현 정리, 테스트 케이스, 데이터·회의 메모 등 | 필요한 파일만 |
 | `private/40_personal_meetings/` | 개인 페이지(김민·김아현·안지성·김주원·km·kah·kjw·hby·한부용·강건), 회의록 | **Git 제외. 이견이 생길 때만, 동의 후** |
-| `50_team_delivery/` | 안지성 Recognition 자료(main #143과 동일), 김주원 인분 자료(CSV 2개, 설명서의 3개 파일 없음) | 트랙별 |
+| `50_team_delivery/` | 안지성 Recognition 자료(main #143과 동일), **안지성 LangGraph 설계 설명서 v1.1(12/10)과 그래프 도면 3장·HTML**(`agent_graph_안지성/`, 12/11 수령), 김주원 인분 자료(CSV 2개, 설명서의 3개 파일 없음) | 트랙별 |
 | `private/60_chat/` | 팀·개인 채팅 요약 2개(요약본, 비밀값 원문은 없음) | **Git 제외, 공유하지 않음**(개인 대화) |
 
 ## 핵심 명세 판 (본문 확인)
