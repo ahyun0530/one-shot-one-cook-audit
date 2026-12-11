@@ -6,12 +6,12 @@
 
 ## 확정된 기준 (결정표)
 
-- D-003: 명세 정본은 팀 Notion `개발 명세서`, 결정은 [`audit/decisions.md`](../../audit/decisions.md). 이 문서는 내 할 일·의견 기록용이다.
+- D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: `app/schemas/contracts.py`, `app/services/agent_cooking.py` 측정 분기 제거, `safety_confirmed` 유지
 
 ## 결정 대기 (내가 답할 것)
 
-- 내 파트에 걸린 임시값: G2(Session 투영), G4(`base_servings`), G5(TEXT 응답 필드), G7(`plan_version`), G8(SQLite 알려진 차이), G10·G11(API 목록), G13(오류 코드) → [변경 미리보기 목록](../specs/README.md)
+- 내 파트에 걸린 임시값: G2(Session 투영), G4(`base_servings`), G5(TEXT 응답 필드), G7(`plan_version`), G8(SQLite 알려진 차이), G10·G11(API 목록), G13(오류 코드) → [임시 개발 명세서](../specs/README.md)
 
 ★G1 OpenAPI 재생성 절차, G8 D4 저장 구조, G10·G11 API 목록, G13 오류 코드, G17 폴링·완료 요약 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 

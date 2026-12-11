@@ -7,12 +7,12 @@
 
 ## 확정된 기준 (결정표)
 
-- D-003: 명세 정본은 팀 Notion `개발 명세서`, 결정은 [`audit/decisions.md`](../../audit/decisions.md). 이 문서는 내 할 일·의견 기록용이다.
+- D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: Planning 생성(`autogen.py`)의 측정 요구 제거 대상
 
 ## 결정 대기 (내가 답할 것)
 
-- 내 파트에 걸린 임시값: G2(단계 제목·재료 생산), G3(최소 시간 기산), G5(`allow_external` 기본 False), G16(시연 계획 시작 조건), G7 → [변경 미리보기 목록](../specs/README.md)
+- 내 파트에 걸린 임시값: G2(단계 제목·재료 생산), G3(최소 시간 기산), G5(`allow_external` 기본 False), G16(시연 계획 시작 조건), G7 → [임시 개발 명세서](../specs/README.md)
 
 ★G2 단계 제목·분량 생산, ★G5 메뉴 인식 3건 연결, ★G16 시연 허용 범위 안 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 

@@ -6,12 +6,12 @@
 
 ## 확정된 기준 (결정표)
 
-- D-003: 명세 정본은 팀 Notion `개발 명세서`, 결정은 [`audit/decisions.md`](../../audit/decisions.md). 이 문서는 내 할 일·의견 기록용이다.
+- D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: 온도계 입력 제거(`cooking_plan_api.dart`, `prototype_flow.dart`, `navigation.js`), 기존 안전 확인 대화상자 사용
 
 ## 결정 대기 (내가 답할 것)
 
-- 내 파트에 걸린 임시값: G2(카드 표시), G15(경과 시간·재촬영·사진 보존), G18(공유 수신·호출어·손동작), G10(가전 화면), G12(조리 중 사진) → [변경 미리보기 목록](../specs/README.md)
+- 내 파트에 걸린 임시값: G2(카드 표시), G15(경과 시간·재촬영·사진 보존), G18(공유 수신·호출어·손동작), G10(가전 화면), G12(조리 중 사진) → [임시 개발 명세서](../specs/README.md)
 
 ★G2 화면 소비, G15 화면 규칙, G12 사진 화면, G18 Android 3기능 범위 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 

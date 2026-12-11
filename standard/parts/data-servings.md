@@ -6,11 +6,11 @@
 
 ## 확정된 기준 (결정표)
 
-- D-003: 명세 정본은 팀 Notion `개발 명세서`, 결정은 [`audit/decisions.md`](../../audit/decisions.md). 이 문서는 내 할 일·의견 기록용이다.
+- D-003·D-004: 진행 중 개발 기준은 [임시 개발 명세서](../specs/README.md)(최종 아님)와 [결정표](../../audit/decisions.md), 공식본은 팀 Notion `개발 명세서`. 이 문서는 내 할 일·의견 기록용이다.
 
 ## 결정 대기 (내가 답할 것)
 
-- 내 파트에 걸린 임시값: G4(기준 인분 출처), G19(폼보드는 기준 아님) → [변경 미리보기 목록](../specs/README.md)
+- 내 파트에 걸린 임시값: G4(기준 인분 출처), G19(폼보드는 기준 아님) → [임시 개발 명세서](../specs/README.md)
 
 ★G4 기준 인분(원본 600건 보완, 입력 범위 통일, D4:169 의견) — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 
