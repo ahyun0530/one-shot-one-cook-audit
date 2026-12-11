@@ -43,7 +43,7 @@
 | 안지성 | [Agent](standard/parts/agent.md) | 🟡 부분 완료 (12/11 제출, #3) · 한부용 결정·확인 대기 4건 |
 | 김민 | [Backend](standard/parts/backend.md) | ⬜ 대기 |
 | 김아현 | [Frontend](standard/parts/frontend.md) | ⬜ 대기 |
-| 김주원 | [데이터·인분](standard/parts/data-servings.md) | ⬜ 대기 |
+| 김주원 | [데이터·인분](standard/parts/data-servings.md) | 🟡 부분 완료 (12/10 인분 자료 전달) · 남은 것: G4 의견, 가라아게 인분, DB 매칭(김민과), G19 |
 
 어려우면 단톡으로 한부용에게 보내 주세요.
 
