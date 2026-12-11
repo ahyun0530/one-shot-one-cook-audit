@@ -6,15 +6,18 @@
 
 ## 확정된 기준 (결정표)
 
+- D-003: 명세 정본은 팀 Notion `개발 명세서`, 결정은 [`audit/decisions.md`](../../audit/decisions.md). 이 문서는 내 할 일·의견 기록용이다.
 - D-001 중심온도 측정 제거, D-002 사용자 안전 확인 + 안전 최소 시간 (값·기산은 G3 결정 대기)
 
 ## 결정 대기 (내가 답할 것)
+
+- 내 파트에 걸린 임시값: G3(최소 시간 값), G12, G16(안전 결정), G1·G6(OpenAPI·타입 기준), G9(재계산 삭제), G14(dev 플래그) → [변경 미리보기 목록](../specs/README.md)
 
 ★G6 단일 출처, ★G7 버전 의미, ★G16·★G3 안전 승인, G14 dev 플래그, G9, G19 폼보드 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 
 ## 12/11 내가 할 일 (모든 팀원 같은 형식)
 
-순서대로 하고, 결과와 의견을 이 문서에 적어 `main`에 push한다(PR 불필요). **마감: WIP push·★ 결정 의견 12/11 13:00, 실행 결과·나머지 의견 18:00** (전체 일정은 [assignments](../../audit/assignments.md)).
+순서대로 하고, 결과와 의견을 이 문서에 적어 `main`에 push한다(PR 불필요). **마감: 12/12 11:00** — WIP push, 실행 결과, 결정 의견 모두(12/12 15:00 1차 리허설 전) (전체 일정은 [assignments](../../audit/assignments.md)).
 
 ### 1. 작업 중인 코드 올리기 (WIP 브랜치)
 

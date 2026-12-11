@@ -6,9 +6,12 @@
 
 ## 확정된 기준 (결정표)
 
+- D-003: 명세 정본은 팀 Notion `개발 명세서`, 결정은 [`audit/decisions.md`](../../audit/decisions.md). 이 문서는 내 할 일·의견 기록용이다.
 - D-001·D-002: 온도계 입력 제거(`cooking_plan_api.dart`, `prototype_flow.dart`, `navigation.js`), 기존 안전 확인 대화상자 사용
 
 ## 결정 대기 (내가 답할 것)
+
+- 내 파트에 걸린 임시값: G2(카드 표시), G15(경과 시간·재촬영·사진 보존), G18(공유 수신·호출어·손동작), G10(가전 화면), G12(조리 중 사진) → [변경 미리보기 목록](../specs/README.md)
 
 ★G2 화면 소비, G15 화면 규칙, G12 사진 화면, G18 Android 3기능 범위 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 
@@ -18,7 +21,7 @@
 
 ## 12/11 내가 할 일 (모든 팀원 같은 형식)
 
-순서대로 하고, 결과와 의견을 이 문서에 적어 PR로 올린다(브랜치 `spec/frontend-1211`, 한부용이 검토·머지). git이 어려우면 단톡으로 한부용에게 보내면 한부용이 기록한다. **마감: WIP push·★ 결정 의견 12/11 13:00, 실행 결과·나머지 의견 18:00** (전체 일정은 [assignments](../../audit/assignments.md)).
+순서대로 하고, 결과와 의견을 이 문서에 적어 PR로 올린다(브랜치 `spec/frontend-1211`, 한부용이 검토·머지). git이 어려우면 단톡으로 한부용에게 보내면 한부용이 기록한다. **마감: 12/12 11:00** — WIP push, 실행 결과, 결정 의견 모두(12/12 15:00 1차 리허설 전) (전체 일정은 [assignments](../../audit/assignments.md)).
 
 ### 1. 작업 중인 코드 올리기 (WIP 브랜치)
 

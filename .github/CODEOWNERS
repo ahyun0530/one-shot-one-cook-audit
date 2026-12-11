@@ -1,6 +1,2 @@
-# 모든 변경은 한부용 승인
+# 모든 변경은 한부용 승인 (팀원은 브랜치·PR, 한부용이 검토·머지)
 * @HBy-cloud
-/standard/parts/agent.md @HBy-cloud @Ahnjiseong
-/standard/parts/backend.md @HBy-cloud @alsdldhkdwk3-commits
-/standard/parts/frontend.md @HBy-cloud @ahyun0530
-/standard/parts/data-servings.md @HBy-cloud @j-wonee
