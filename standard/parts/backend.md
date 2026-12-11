@@ -12,6 +12,161 @@
 
 ★G1 OpenAPI 재생성 절차, G8 D4 저장 구조, G10·G11 API 목록, G13 오류 코드, G17 폴링·완료 요약 — 자세한 사실·선택지는 [findings](../../audit/findings.md), 배분은 [assignments](../../audit/assignments.md).
 
+## 12/11 내가 할 일 (모든 팀원 같은 형식)
+
+순서대로 하고, 결과와 의견을 이 문서에 적어 PR로 올린다(브랜치 `spec/backend-1211`). **마감: WIP push·★ 결정 의견 12/11 13:00, 실행 결과·나머지 의견 18:00** (전체 일정은 [assignments](../../audit/assignments.md)).
+
+### 1. 작업 중인 코드 올리기 (WIP 브랜치)
+
+- 로컬에만 있는 작업을 `one-shot-one-cook` 저장소에 브랜치 `wip/min-<주제>`로 push한다. **main에 merge하지 않는다.** PR을 열 필요도 없다.
+- 브랜치가 없으면 "없음"이라고 적는다.
+
+> **내 WIP 브랜치**:
+> - 브랜치 이름:
+> - 담긴 작업 한 줄:
+
+### 2. 코드 실행 확인
+
+audit은 코드를 실행하지 않고 읽기만 했다. 아래를 **main(00583c3)과 내 WIP 브랜치**에서 실행해 결과를 적는다. 접속 정보·키·IP는 적지 않는다.
+
+| # | 실행 | 확인할 것 | main 결과 | WIP 결과 |
+|---|---|---|---|---|
+| 1 | `backend\test.cmd` (= compose api 컨테이너에서 `pytest tests/test_contract.py`) | 계약 테스트 통과 여부 |  |  |
+| 2 | `cd backend; docker compose -f compose.yaml exec -T api python -m pytest -q tests/test_agent_cooking.py` | Agent 세션 테스트 통과 여부 |  |  |
+| 3 | Agent 조리 세션에 `appliance_approved` 이벤트 전송 | HTTP 이벤트 타입에 없어 **입력 검증에서 422 `INVALID_INPUT`**으로 막히는지(`contracts.py:291-311`). 타입에 있는 다른 이벤트는 서비스에서 `EVENT_NOT_SUPPORTED`(`sessions.py:197`)인지 구분(G10) |  |  |
+| 4 | Agent 조리 세션에 조리 사진 업로드 | `PHOTO_CHECK_UNAVAILABLE`로 거절되는지(G12) |  |  |
+| 5 | 실행 서버 `/openapi.json`을 받아 커밋된 `backend/openapi.json`과 diff | 누락 경로·필드 목록이 audit 결과(경로 7개)와 같은지(G1) |  |  |
+| 6 | dev DB 조회: 레시피 중 `base_servings` 있는 건수, 가전 요구 단계가 있는 레시피 수 | G4·G10 실제 데이터 규모(값만 기록, 접속 정보는 적지 않음) |  |  |
+
+### 3. 결정 의견 (내 담당)
+
+#### G1. openapi.json이 코드보다 뒤처짐(경로 7개·필드 누락)
+
+- 선택지: G2~G5·D-001 반영 뒤 라우터에서 재생성 + CI 차이 검사
+- audit 추천: 절차 동의 여부만
+- 결정: 절차
+- 자세히: [findings](../../audit/findings.md)
+
+> **내 의견** (김민)
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G8. D4 PostgreSQL 16표 ↔ 실제 SQLite `records`
+
+- 선택지: 제출 전 이전 안 함, D4에 '알려진 차이' 명시, 이전은 제출 후
+- audit 추천: 좌측
+- 결정: 한부용
+- 자세히: [findings](../../audit/findings.md)
+
+> **내 의견** (김민)
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G10. 명세에만 있는 API 10개 + **가전 작업이 앱 세션에서 진행 불가**
+
+- 선택지: ① 가전 흐름 제출 포함(Backend 이벤트 전달 + 화면) ② 제외하고 v5·명세 문구 정리
+- audit 추천: 결정 필요(작업량 고려)
+- 결정: 한부용
+- 자세히: [findings](../../audit/findings.md)
+
+> **내 의견** (김민)
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G11. 코드에만 있는 API + 음성
+
+- 선택지: 명세에 추가 또는 코드 제거
+- audit 추천: 명세에 추가
+- 결정: 김민
+- 자세히: [findings](../../audit/findings.md)
+
+> **내 의견** (김민)
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G13. 오류 코드·멱등·동의
+
+- 선택지: 코드 기준으로 명세 정리
+- audit 추천: 코드 기준
+- 결정: 김민
+- 자세히: [findings](../../audit/findings.md)
+
+> **내 의견** (김민)
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G17. 작업 폴링·완료 요약·추천 소비 계약
+
+- 선택지: 코드 기준 명세화
+- audit 추천: 코드 기준
+- 결정: 김민
+- 자세히: [findings](../../audit/findings.md)
+
+> **내 의견** (김민)
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G2 (Backend 투영). Planning이 만든 단계 제목·분량을 같은 task ID로 Session에 옮기는 일
+
+> **내 의견**
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G4 (생성 요청). 새 세션 생성 시 `base_servings` 전달(지금은 `auto_generate`일 때만, `contracts.py:62-69`)
+
+> **내 의견**
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G5 (HTTP 응답). Agent `run_menu_request`는 `decision`을 반환하지만 HTTP TEXT 응답엔 없음 — 노출 방식
+
+> **내 의견**
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G7 (버전). `plan_version`·`task_revision` 의미와 초기값
+
+> **내 의견**
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+#### G12 (사진 거절). Agent 세션 사진 `PHOTO_CHECK_UNAVAILABLE` 유지 또는 연결
+
+> **내 의견**
+> - 고른 안:
+> - 이유:
+> - 우려·추가로 필요한 정보:
+
+### 4. 다른 파트 항목 의견 (선택)
+
+다른 사람 담당 G에 의견이 있으면 G 번호와 함께 적는다.
+
+> - G?:
+
+### 5. 제출
+
+1. audit 저장소에서 `git pull` → 브랜치 `spec/backend-1211` 생성
+2. 위 칸을 채우고 handoff(`handoffs/YYYY-MM-DD/HHMM-<GitHub 계정>-<주제>.md`, 형식은 [handoffs/README](../../handoffs/README.md))를 함께 커밋·push → PR 생성(템플릿에 G 번호)
+3. 한부용이 검토·승인하면 결정표(`audit/decisions.md`)에 기록된다
+
+## LangGraph 대조에서 나온 내 항목 (12/11, 근거: [LG-mapping](../../audit/reports/LG-mapping.md))
+
+- **G10**: Agent 조리 세션이 `task_completed`만 받는다(`sessions.py:196-197`). 가전 승인·`appliance_started`가 Agent에 닿지 않아 **가전 작업은 앱에서 시작 불가**. 가전 흐름을 제출 범위에 넣으면 이벤트 전달 필요.
+- **G12**: Agent 조리 세션이 사진을 `PHOTO_CHECK_UNAVAILABLE`로 거절(`sessions.py:140-141`).
+- **G4**: `replan`은 인분·취향만 받아 기준 인분을 나중에 보완할 수 없다(`sessions.py:106-123`).
+- **G1·G2 관련**: 세션 생성 입력에 `recipe_version` 없음(`contracts.py:36-62`).
+- 참고: Backend는 한 번에 한 작업만 시작(설명서의 병행 단계와 다름).
+
 ## 이 파트의 명세
 
 (결정 후 작성: API·필드·상태·오류·화면 등 이 파트가 지켜야 할 계약)

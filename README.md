@@ -12,7 +12,7 @@
 |---|---|
 | [`audit/정합성_전수조사_작업명세.md`](audit/정합성_전수조사_작업명세.md) | 조사 방법, 판정 기준, 차단 건, 일정 |
 | [`audit/decisions.md`](audit/decisions.md) | 결정표(결정된 것만 기준이 됩니다) |
-| [`audit/findings.md`](audit/findings.md) | 통합 목록: 쟁점 G1~G17과 결정 순서 |
+| [`audit/findings.md`](audit/findings.md) | 통합 목록: 쟁점 G1~G19와 결정 순서 |
 | [`audit/assignments.md`](audit/assignments.md) | 쟁점별 담당자와 답할 것 |
 | `audit/reports/` | 트랙 보고서 6개와 교차 검증 2개 |
 | [`audit/prep-notes.md`](audit/prep-notes.md) | 사전 작업 결과와 먼저 보이는 차이 |
@@ -21,6 +21,7 @@
 | [`sources/`](sources/README.md) | 기획서·명세(D1~D6)·팀 전달 자료 정리본과 판 표 |
 | [`AGENTS.md`](AGENTS.md) | 팀원 AI 에이전트 지침: 계정별 파트 문서 안내 |
 | [`standard/`](standard/README.md) | 공통 개발 기준과 파트별 명세(`parts/`) |
+| [`handoffs/`](handoffs/README.md) | 팀원 에이전트 작업 기록(형식 고정) |
 | `code/` | 기준 코드(서브모듈, 00583c3) |
 | `private/` | 로컬 전용(Git 제외) |
 
