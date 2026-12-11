@@ -73,13 +73,12 @@ git status --short
 ```powershell
 # 2) 커밋과 push
 cd D:\work\one-shot-one-cook-audit
-git switch -c spec/frontend-1211
 git add standard/parts/frontend.md handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md
 git commit -m "docs: frontend 12/11 opinions and check results"
-git push -u origin spec/frontend-1211
+git push
 ```
 
-push가 끝나면 GitHub에서 PR을 열어 주세요. 템플릿이 자동으로 채워져요.
+push가 끝나면 "했어"라고 알려 주세요. 제가 반영됐는지 확인할게요.
 
 ---
 
@@ -98,7 +97,7 @@ push가 끝나면 GitHub에서 PR을 열어 주세요. 템플릿이 자동으로
 - 게시 명령(사용자 승인 후)도 1-4절처럼 자리표시자 없이 채운 코드 블록으로 보여 준다. 예: `gh issue create --title "[결정] G18: APK 공유 수신" --body-file handoffs/2026-12-11/issue-g18.md --label question`. `gh`가 없거나 네트워크가 막혀 있으면 초안만 보여 주고 사용자가 GitHub 웹에서 올리게 안내한다.
 - 승인 질문은 무엇을 어디에 올리는지 한 문장으로 묻는다. 예: "이 결정 요청을 audit 저장소 Issues에 올릴까요?"
 - `@계정` 멘션은 알림이 가므로 사용자가 원할 때만 넣는다.
-- 결정은 Issue가 아니라 PR 승인과 `audit/decisions.md`로 확정된다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
+- 결정은 Issue가 아니라 한부용 승인과 `audit/decisions.md` 기록으로 확정된다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
 
 **팀 메시지(단톡 등)**: Issue로 올릴 일 중 급한 것, 또는 마감 지연·리허설 결과처럼 바로 알려야 할 것은 메신저에 붙여 넣을 **짧은 메시지 초안**도 함께 쓴다(3~5줄, 링크 포함). 에이전트는 메신저에 직접 보내지 않는다.
 
@@ -163,8 +162,9 @@ gh issue list --search "mentions:@me"
 
 ## 3. 명세를 바꿀 때
 
-- `main`에 직접 push하지 않는다. 브랜치(`spec/<파트>-<주제>`)를 만들고 PR을 연다. 한부용이 승인해야 merge한다.
-- 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 PR 본문 "영향받는 파트"에 적고 고치지 않는다.
+- `main`에 바로 커밋·push한다. 브랜치·PR은 필요 없다(검토를 받고 싶을 때만 선택). git이 어려우면 결과·의견을 단톡으로 한부용에게 보내도 되고, 한부용이 기록한다.
+- 결정은 한부용이 승인해 `audit/decisions.md`에 적어야 확정된다. 파트 문서에 적은 의견만으로는 기준이 바뀌지 않는다.
+- 내 파트 문서만 고친다. 다른 파트나 공통 문서에 영향이 있으면 handoff "남은 일"에 적고 고치지 않는다.
 - 결정이 필요한 변경은 관련 `G` 번호를 적는다. 승인되면 한부용이 `audit/decisions.md`에 기록한다.
 - 코드 수정은 `one-shot-one-cook` 저장소에서 자기 파트 작업 목록에 따라 한다.
 
