@@ -44,27 +44,41 @@
 
 ## 1-4. 커밋·push는 사용자가 한다 (에이전트는 명령만 안내)
 
-에이전트는 `git commit`·`git push`·`gh pr create`를 직접 실행하지 않는다. 파일을 바꾼 뒤에는 아래처럼 **사용자가 실행할 명령을 안내**하고, 사용자가 "했어"라고 하면 `git status`·`git log`로 결과를 확인한다.
+에이전트는 `git commit`·`git push`·`gh pr create`를 직접 실행하지 않는다. 파일을 바꾼 뒤에는 사용자가 실행할 명령을 안내하고, 사용자가 "했어"라고 하면 `git status`·`git log`로 결과를 확인한다.
 
-안내 예시 (PowerShell):
+**팀원은 명령을 그대로 복사해 붙여 넣는다.** 그래서 안내는 다음 규칙을 지킨다.
 
-> 바뀐 파일은 파트 문서와 handoff예요. 먼저 상태를 확인해 주세요.
-> ```powershell
-> cd <audit 저장소 경로>
-> git status --short
-> ```
-> `standard/parts/frontend.md`와 `handoffs/2026-12-11/` 아래 파일만 보이면 이어서 실행해 주세요.
-> ```powershell
-> git switch -c spec/frontend-1211
-> git add standard/parts/frontend.md handoffs/2026-12-11
-> git commit -m "docs: frontend 12/11 opinions and check results"
-> git push -u origin spec/frontend-1211
-> ```
-> push 후 GitHub에서 PR을 열어 주세요(템플릿이 자동으로 채워져요).
+- 코드 블록 안에는 **실행할 명령만** 둔다. 설명 문장, `>` 인용 기호, 번호를 코드 블록 안에 넣지 않는다. 필요한 설명은 PowerShell 주석(`#`)으로만 쓴다.
+- `<경로>` 같은 자리표시자를 남기지 않는다. 실제 경로·브랜치·파일 이름을 채워 넣는다.
+- 블록은 두 개로 나눈다. **확인 블록**(상태만 보는 명령)과 **실행 블록**(add·commit·push). 설명은 두 블록 **사이가 아니라 앞뒤에** 둔다. 실행 블록 첫 줄에 확인을 다시 넣어 블록 하나만 붙여 넣어도 안전하게 한다.
+- `git add .`·`git add -A`를 쓰지 않는다. 바뀐 파일을 이름으로 적는다.
+
+안내 예시 (아래 그대로의 모양으로 사용자에게 보여 준다):
+
+---
+
+바뀐 파일은 `standard/parts/frontend.md`와 `handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md`예요. 아래 두 블록을 차례로 붙여 넣어 주세요. 첫 블록 결과에 이 두 파일 말고 다른 파일이 보이면 두 번째 블록은 실행하지 말고 알려 주세요.
+
+```powershell
+# 1) 확인만 합니다
+cd D:\work\one-shot-one-cook-audit
+git status --short
+```
+
+```powershell
+# 2) 커밋과 push
+cd D:\work\one-shot-one-cook-audit
+git switch -c spec/frontend-1211
+git add standard/parts/frontend.md handoffs/2026-12-11/1030-ahyun0530-apk-share-check.md
+git commit -m "docs: frontend 12/11 opinions and check results"
+git push -u origin spec/frontend-1211
+```
+
+push가 끝나면 GitHub에서 PR을 열어 주세요. 템플릿이 자동으로 채워져요.
+
+---
 
 - 커밋 메시지는 `docs:` 등 접두어 + 한 줄 요약.
-- `git add .`·`git add -A`를 안내하지 않는다. 바뀐 파일을 이름으로 적는다.
-- 예상과 다른 파일이 보이면 커밋하지 말고 알려 달라고 함께 안내한다.
 - 코드 저장소(`one-shot-one-cook`)의 WIP 브랜치 push도 같은 방식으로 안내한다.
 
 ## 1-5. GitHub Issues와 팀 메시지 (사용자 승인 후)
@@ -76,15 +90,22 @@
 | 팀원이나 한부용이 **당장 정해야 할 것** | `결정 요청`(`.github/ISSUE_TEMPLATE/decision.md`) | "G10: 가전 화면을 제출에 둘지 — 13:00까지 한부용 결정 필요" |
 | 특정 팀원이나 팀 전체에 **알릴 것** | `전달 사항`(`message.md`) | "김민님: 실기기에서 사진 업로드가 422로 거절됨, 로그 첨부" |
 
-- 게시 명령(사용자 승인 후): `gh issue create --title "<제목>" --body-file <초안 파일> --label <label>`. `gh`가 없거나 네트워크가 막혀 있으면 초안만 보여 주고 사용자가 GitHub 웹에서 올리게 안내한다.
+- 게시 명령(사용자 승인 후)도 1-4절처럼 자리표시자 없이 채운 코드 블록으로 보여 준다. 예: `gh issue create --title "[결정] G18: APK 공유 수신" --body-file handoffs/2026-12-11/issue-g18.md --label question`. `gh`가 없거나 네트워크가 막혀 있으면 초안만 보여 주고 사용자가 GitHub 웹에서 올리게 안내한다.
 - 승인 질문은 무엇을 어디에 올리는지 한 문장으로 묻는다. 예: "이 결정 요청을 audit 저장소 Issues에 올릴까요?"
 - `@계정` 멘션은 알림이 가므로 사용자가 원할 때만 넣는다.
 - 결정은 Issue가 아니라 PR 승인과 `audit/decisions.md`로 확정된다. Issue는 요청·전달 통로다. 올린 Issue 번호는 handoff에 적는다.
 
 **팀 메시지(단톡 등)**: Issue로 올릴 일 중 급한 것, 또는 마감 지연·리허설 결과처럼 바로 알려야 할 것은 메신저에 붙여 넣을 **짧은 메시지 초안**도 함께 쓴다(3~5줄, 링크 포함). 에이전트는 메신저에 직접 보내지 않는다.
 
+메시지 초안도 복사해 붙여 넣으므로 **`text` 코드 블록 안에 메시지 본문만** 둔다(설명·인용 기호 없이, 링크는 실제 주소로 채워서).
+
 예시:
-> [원샷원쿡] 김아현: 실기기 APK에서 유튜브 공유 수신이 안 돼요(G18). 13:00 결정 필요해서 Issue 올렸어요 → <Issue 링크>. PWA로 시연할지 APK에 추가할지 의견 부탁드려요.
+
+```text
+[원샷원쿡] 김아현: 실기기 APK에서 유튜브 공유 수신이 안 돼요(G18).
+13:00까지 결정이 필요해서 Issue 올렸어요 → https://github.com/lg-ax-practial-project/one-shot-one-cook-audit/issues/1
+PWA로 시연할지 APK에 추가할지 의견 부탁드려요.
+```
 
 ## 1-6. PR·Issues 확인 (세션 시작할 때와 큰 작업 사이)
 
