@@ -4,7 +4,8 @@
 
 - **Codex(GPT)**: 저장소 루트의 이 `AGENTS.md`를 자동으로 읽는다.
 - **Claude Code**: `CLAUDE.md`가 이 파일을 불러온다(`@AGENTS.md`).
-- 그 밖의 도구(ChatGPT·Claude 웹 등)를 쓰면 작업 전에 이 파일과 자기 파트 문서를 대화에 붙여 넣는다.
+- **Gemini 계열**: `GEMINI.md`, **GitHub Copilot**: `.github/copilot-instructions.md`가 이 파일을 가리킨다.
+- **웹 채팅(ChatGPT·Claude·Gemini)**: 사용자가 이 파일과 자기 파트 문서의 raw 링크(`https://raw.githubusercontent.com/lg-ax-practial-project/one-shot-one-cook-audit/main/...`)를 준다. 웹 채팅 에이전트는 파일을 직접 바꾸지 못하므로 고칠 내용과 handoff를 **복사해 붙여 넣을 수 있는 코드 블록**으로 주고, 사용자가 GitHub 웹에서 반영하게 안내한다. 링크를 열 때마다 최신 main을 읽는다.
 
 ## 1. 먼저 할 일: 내 사용자의 파트 찾기
 
